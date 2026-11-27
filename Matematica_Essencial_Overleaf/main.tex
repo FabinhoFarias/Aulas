@@ -1,0 +1,81 @@
+\documentclass[12pt,a4paper]{book}
+
+% Pacotes
+\usepackage{pgf} % Pacote necessário para o pgfpicture
+\usepackage{caption} % Permite usar caption fora de ambientes float
+\usepackage{float} % Para configurações de posicionamento
+\usepackage[utf8]{inputenc} % Codificação UTF-8
+\usepackage[T1]{fontenc}   % Codificação de fontes
+\usepackage{lipsum}       % Para texto de exemplo
+\usepackage{enumitem} % formatar com a), b) ...
+\usepackage{graphicx}     % Para imagens
+\usepackage{amsmath} % Para ambiente matemático
+\usepackage{amssymb} % Para símbolos adicionais, incluindo figuras geométricas
+\usepackage{cite}         % Para citações
+\usepackage{hyperref}     % Para links e referências
+\usepackage{tocbibind}    % Para incluir sumário no índice
+\usepackage[a4paper, top=2.5cm, left=2cm, bottom=2.5cm, right=2cm]{geometry} % Corrige "rigth" para "right"
+\usepackage{adjustbox}    % Para tabelas ajustáveis
+\usepackage[brazil,brazilian]{babel} % Configuração de idioma
+\usepackage{tikz} % TikZ é necessário para o pgfpicture
+\usepackage{xcolor} % Biblioteca para colorir texto
+
+% Configuração do fancyhdr
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usetikzlibrary{shapes.geometric, positioning}
+
+% Removendo a linha horizontal e o título da página no cabeçalho
+\fancyhead[L]{\leftmark}  % Exibe apenas o nome do capítulo
+\fancyhead[C]{}           % Removendo o título da página (sem conteúdo no centro)
+\fancyhead[R]{}           % Removendo conteúdo à direita no cabeçalho
+
+% Configuração do rodapé
+\fancyfoot[L]{Fábio Filho} % Nome à esquerda
+\fancyfoot[C]{\thepage}    % Número da página no centro
+\fancyfoot[R]{Matemática Essencial} % Nome à direita
+\renewcommand{\footrulewidth}{0.4pt} % Adiciona a linha no rodapé
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+}
+
+% Configuração global para posicionamento de figuras
+\usepackage{etoolbox}
+\makeatletter
+\apptocmd\@floatboxreset{\centering}{}{} % Centraliza todas as figuras por padrão
+\makeatother
+
+% Configuração do título e autor
+\title{Matemática Essencial: Fundamentos e Aplicações}
+\author{Fábio Filho\\\href{https://www.instagram.com/fabinhofariass/}{@fabinhofariass}}
+\date{\today}
+
+\begin{document}
+
+% Título
+\maketitle
+
+\newpage
+
+% Sumário
+\tableofcontents % Configura todas as seções automaticamente
+
+\newpage
+
+\input{MathBasics/NumericsSystems}
+\input{MathBasics/Sets}
+\input{MathBasics/TheBasicsOperationsOfMath}
+\input{MathBasics/EmpowermentandRaciciation}
+\input{MathBasics/ScientifcNotation}
+\input{MathBasics/Divisibility}
+\input{MathBasics/MMCMDC}
+\input{MathBasics/Fraction}
+\input{MathBasics/NumericExpressions}
+\input{MathBasics/NotableProducts}
+\input{MathBasics/Equations}
+\input{MathBasics/LinearSystems}
+
+\end{document}

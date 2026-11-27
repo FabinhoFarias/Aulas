@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>8. Fração</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link active" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 8</div>
+        <article>
+          <h1>Fração</h1>
+          <p>Observe a circunferência abaixo e imagine um bolo:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-048.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Note que não há nenhuma divisão nela, apenas seu contorno em preto. Mas, vizualize
+            abaixo:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-049.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Houve uma partição dessa circunferência em 4 partes. Pode-se imaginar o bolo sendo
+            dividido em 4 partes. Note que há uma dessas 4 partes que está colorida, imagine que dos
+            4 pedaços que o bolo foi dividido foi pego por uma pessoa:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-050.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Assim, pode-se concluir que de 4 setores da circunferência, ou ainda no exemplo os 4
+            pedaços de bolo, um deles foi colorido. É possível ainda afirmar que \(1\) a cada \(4\)
+            setores, ou pedaços, foram selecionados. Observe que podemos representar isso por um
+            número e ele seria igual a \( {1}{4}\).
+          </p>
+          <h2 id="o-que-e-fracao">O que é fração?</h2>
+          <p>
+            Conforme foi lido acima, uma fração pode ser entendida como uma representação de divisão
+            ou de partes de um todo. Formalmente temos:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-051.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            O numerador, que fica em cima, indica quantas partes temos em relação ao todo, enquanto
+            o denominador, que fica embaixo, representa em quantas partes o todo foi dividido.
+            observe que o numerador pertence aos Números Inteiros e o Denoinador pertence aos
+            Números Naturais. Conforme foi visto anteriormente, há uma pequena restrição quanto ao
+            denominador, observe que ele não pode ser igual a \(0\) pois essa divisão é
+            indeterminada.
+          </p>
+          <p>
+            Uma interpretação interessante é que o numerador representa as partes que possuímos de
+            um todo, enquanto o denominador representa em quantas partes esse todo foi dividido.
+          </p>
+          <h2 id="leitura-da-fracao">Leitura da fração</h2>
+          <p>
+            O que nomeia a fração é o seu denominador. Pronunciamos o numerador em sua forma
+            cardinal e alteramos a pronúncia do denominador para sua forma fracionária.
+          </p>
+          <p>
+            A partir dos denominadores maiores que 10, adicionamos a palavra ``avos'' ao nome do
+            número cardinal do denominador.
+          </p>
+          <p>
+            Quando o denominador é 100, o nome será o numerador seguido da palavra ``centésimo''; e
+            quando o denominador é 1000, da palavra ``milésimo''.
+          </p>
+          <h2 id="tipos-de-fracoes">Tipos de Frações</h2>
+          <ul>
+            <li>
+              <strong>Fração Própria:</strong> A fração própria é aquela em que o numerador é menor
+              que o denominador.
+              <ul>
+                <li>Exemplos: \({1}{2}\), \({3}{4}\), \({12}{100}\)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Fração Imprópria:</strong> A fração imprópria ocorre quando o numerador é
+              maior que o denominador.
+              <ul>
+                <li>Exemplos: \({9}{8}\), \({7}{2}\), \({25}{12}\)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Fração Aparente:</strong> Uma fração é aparente quando ela representa um
+              número inteiro, ou seja, quando o numerador é divisível pelo denominador.
+              <ul>
+                <li>Exemplos: \({2}{2} = 1\), \({8}{4} = 2\), \({9}{3} = 3\)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Fração Equivalente:</strong> As frações são equivalentes quando representam a
+              mesma parte em relação ao todo, ou seja, a mesma quantidade.
+              <ul>
+                <li>
+                  Exemplo: Note que, nesse exemplo, as frações representam sempre a metade, então
+                  mesmo que sejam frações diferentes, elas representam a mesma parte do todo.
+                </li>
+                <li>\({1}{2} = {2}{4} = {3}{6} = {4}{8} = {5}{10} = {6}{12} { } ...\)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Fração Irredutível:</strong> Como podemos representar a mesma quantidade de
+              formas diferentes, por meio de frações equivalentes, a fração irredutível é a
+              representação mais simples possível de uma quantidade, encontrada quando não existe
+              nenhum número que divide o numerador e o denominador da fração simultaneamente.
+              Formalmente quando o \(MDC(a,b) = 1\).
+              <ul>
+                <li>
+                  Exemplo: Perceba que não existe nenhum número diferente de 1 que divida 4 e 5
+                  simultaneamente, então \({4}{5}\) é uma fração irredutível.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Fração Mista:</strong> Fração mista, ou número misto, é uma forma de
+              representar números que possuem uma parte inteira e uma parte fracionária.
+              <ul>
+                <li>Exemplo: \(2{4}{5}\) é uma fração mista.</li>
+              </ul>
+              Atenção quanto a este tipo de fração, a mista, porque para converter ela para apenas
+              em \({a}{b}\) é necessário multiplicar a parte inteira pelo denominador e somar ao
+              numerador. Esta operação será o novo numerador e o denominador permanece o mesmo:
+              \[2\frac{4}{5} = \frac{2.5 + 4}{5} = \frac{14}{5}\]
+            </li>
+          </ul>
+          <h2 id="operacoes-com-fracoes">Operações com frações</h2>
+          <p>
+            Imagine que você ganhou dois pedaços de bolo de tamanhos diferentes mas com os bolos
+            sendo iguais. Um pedaço é igual a \({1}{3}\) do primeiro bolo e o segundo pedaço é
+            equivalente a \( {1}{2}\).
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-052.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Agora vem a pergunta: Qual a quantidade total de bolo você ganhou? Observe o cálculo:
+          </p>
+          \[ \frac{1}{2} + \frac{1}{3} = \frac{1 + 1}{2 + 3} = \frac{2}{5}\]
+          <p>Graficamente seria:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-053.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Observe na figura que antes você tinha uma metade do bolo e depois você passou a ter
+            menos que a metade. O que há de errado ?
+          </p>
+          <p>
+            A resposta é que estamos somando fatias partidas em formas diferentes. A primeira é
+            dividida em \(2\) partes e a segunda em \(3\). Sabendo disso, é necessário que haja um
+            jeito de encontrar uma forma que eu possa partir os dois pedaços em partes iguais.
+            Sugestão: que tal igualar os denominadores ? Assim temos:
+          </p>
+          \[ \frac{1}{2} \cdot \frac{3}{3} + \frac{1}{3} \cdot \frac{2}{2} = \frac{3}{6} +
+          \frac{2}{6} = \frac{5}{6}\]
+          <p>
+            Lembre que \({3}{3}\) e \({2}{2}\) são iguais a \(1\) e para qualquer \(k\), \(k 1 =
+            k\). Graficamente:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-054.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Ou seja: caminho para somar frações é igualar os denominadores. Veja as regras
+            precisamente abaixo:
+          </p>
+          <ul>
+            <li>
+              <strong>Adição e subtração de frações:</strong> Para somar ou subtrair duas frações, é
+              necessário que os denominadores sejam iguais. Esse processo permite combinar as
+              frações de forma direta. Caso os denominadores não sejam iguais, usa-se a fórmula
+              abaixo para igualar os denominadores:
+              <ul>
+                <li>\( {a}{b} + {c}{d} = {ad + bc}{bd} \)</li>
+                <li>\( {a}{b} - {c}{d} = {ad - bc}{bd} \)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Multiplicação de frações:</strong> Para multiplicar duas frações,
+              multiplicamos numerador por numerador e denominador por denominador. Essa operação
+              resulta em uma fração que representa a multiplicação das partes correspondentes.
+              <ul>
+                <li>\( {a}{b} {c}{d} = {ac}{bd} \)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Divisão de frações:</strong> Para calcular a divisão entre duas frações,
+              conservamos a primeira fração e multiplicamos pelo inverso da segunda fração. Isso é
+              equivalente a multiplicar a primeira fração pelo resultado da inversão da segunda
+              fração.
+              <ul>
+                <li>\( {a}{b} {c}{d} = {a}{b} {d}{c} = {ad}{bc} \)</li>
+              </ul>
+            </li>
+          </ul>
+          <h2 id="exercicios-fracoes">Exercícios Frações</h2>
+          <ol>
+            <li>
+              Resolva simplificando ao máximo:
+              <ol>
+                <li>\(\dfrac{1}{7} + \dfrac{3}{7}\)</li>
+                <li>\(\dfrac{4}{5} - \dfrac{3}{5}\)</li>
+                <li>\(\dfrac{4}{11} + \dfrac{1}{11}\)</li>
+                <li>\(\dfrac{6}{8} - \dfrac{3}{8}\)</li>
+                <li>\(\dfrac{1}{4} + \dfrac{3}{7}\)</li>
+                <li>\(\dfrac{2}{3} - \dfrac{7}{8}\)</li>
+                <li>\(\dfrac{4}{7} + \dfrac{1}{2}\)</li>
+                <li>\(\dfrac{6}{5} - \dfrac{5}{9}\)</li>
+                <li>\(\dfrac{3}{9} - \dfrac{3}{4}\)</li>
+                <li>\(\dfrac{1}{11} + \dfrac{2}{9}\)</li>
+                <li>\(\dfrac{8}{13} - \dfrac{5}{2}\)</li>
+                <li>\(\dfrac{9}{4} + \dfrac{9}{11}\)</li>
+                <li>\(\dfrac{7}{2} - \dfrac{4}{10}\)</li>
+                <li>\(\dfrac{6}{7} - \dfrac{8}{3}\)</li>
+                <li>\(\dfrac{13}{14} + \dfrac{16}{21}\)</li>
+                <li>\(\dfrac{12}{15} + \dfrac{17}{20}\)</li>
+                <li>\(\dfrac{11}{13} - \dfrac{13}{11}\)</li>
+                <li>\(\dfrac{19}{15} + \dfrac{10}{23}\)</li>
+                <li>\(\dfrac{27}{20} - \dfrac{19}{26}\)</li>
+                <li>\(\dfrac{29}{31} + \dfrac{25}{33}\)</li>
+                <li>\(\dfrac{37}{29} - \dfrac{27}{36}\)</li>
+                <li>\(\dfrac{33}{41} + \dfrac{36}{30}\)</li>
+              </ol>
+            </li>
+            <li>
+              Resolva simplificando ao máximo:
+              <ol>
+                <li>\(\dfrac{1}{4} \cdot \dfrac{2}{3}\)</li>
+                <li>\(\dfrac{7}{5} \div \dfrac{3}{8}\)</li>
+                <li>\(\dfrac{3}{9} \div \dfrac{9}{2}\)</li>
+                <li>\(\dfrac{6}{7} \cdot \dfrac{10}{9}\)</li>
+                <li>\(\dfrac{8}{5} \div \dfrac{9}{4}\)</li>
+                <li>\(\dfrac{8}{13} \div \dfrac{4}{7}\)</li>
+                <li>\(\dfrac{2}{9} \cdot \dfrac{5}{11}\)</li>
+                <li>\(\dfrac{5}{2} \cdot \dfrac{3}{4}\)</li>
+                <li>\(\dfrac{8}{13} \div \dfrac{9}{13}\)</li>
+                <li>\(\dfrac{6}{11} \cdot \dfrac{8}{15}\)</li>
+                <li>\(\dfrac{11}{14} \div \dfrac{12}{13}\)</li>
+                <li>\(\dfrac{17}{15} \div \dfrac{18}{13}\)</li>
+                <li>\(\dfrac{13}{19} \cdot \dfrac{15}{12}\)</li>
+                <li>\(\dfrac{21}{17} \div \dfrac{20}{19}\)</li>
+                <li>\(\dfrac{18}{15} \cdot \dfrac{23}{14}\)</li>
+                <li>\(\dfrac{25}{31} \cdot \dfrac{29}{43}\)</li>
+                <li>\(\dfrac{26}{29} \div \dfrac{43}{24}\)</li>
+                <li>\(\dfrac{23}{37} \div \dfrac{31}{30}\)</li>
+              </ol>
+            </li>
+            <li>
+              104 alunos de um curso são destros. Se o \({1}{9}\) dos alunos são canhotos, quantos
+              estudantes tem o curso?
+            </li>
+            <li>Se \({5}{6}\) de um número são 350, calcule \({4}{7}\) desse número.</li>
+          </ol>
+          <ol class="references">
+            <li>
+              OLIVEIRA, Raul Rodrigues de. <em>Fração</em>. Brasil Escola. Disponível em:
+              <a href="https://brasilescola.uol.com.br/matematica/fracao.htm"
+                >https://brasilescola.uol.com.br/matematica/fracao.htm</a
+              >. Acesso em: 2 fev. 2024.
+            </li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/07-mmc-e-mdc.html">← MMC e MDC</a
+            ><a class="next" href="../chapters/09-expressoes-numericas.html"
+              >Expressões Numéricas →</a
+            >
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#o-que-e-fracao">O que é fração?</a
+          ><a href="#leitura-da-fracao">Leitura da fração</a
+          ><a href="#tipos-de-fracoes">Tipos de Frações</a
+          ><a href="#operacoes-com-fracoes">Operações com frações</a
+          ><a href="#exercicios-fracoes">Exercícios Frações</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

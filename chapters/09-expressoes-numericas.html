@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>9. Expressões Numéricas</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link active" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 9</div>
+        <article>
+          <h1>Expressões Numéricas</h1>
+          <p>Foi visto anteriormente as seguintes operações fundamentais de forma isolada:</p>
+          <ul>
+            <li>Adição</li>
+            <li>Subtração</li>
+            <li>Multiplicação</li>
+            <li>Divisão</li>
+            <li>Potenciação</li>
+            <li>Radiciação</li>
+          </ul>
+          <p>
+            Mas no dia a dia elas aparecem em interação umas com as outras e é necessário aprender a
+            lidar com elas. Essas interações entre elas podem ser chamadas de Expressões numéricas,
+            que são bastante comuns no dia a dia, pois, em muitos problemas, há a necessidade de se
+            calcular o valor de uma questão ou problema. Além das operações, uma expressão numérica
+            pode conter símbolos que mostram a ordem de prioridade das operações, são eles:
+          </p>
+          <ol>
+            <li>Parênteses ( )</li>
+            <li>Colchetes [ ]</li>
+            <li>Chaves { }</li>
+          </ol>
+          <p>
+            Independente das operações dentro deles, eles devem ser resolvidos primeiro e na ordem
+            acima.
+          </p>
+          <h2 id="ordem-das-operacoes">Ordem das Operações</h2>
+          <p>
+            Na resolução de expressões numéricas, é bastante comum ter dúvida sobre qual operação
+            devemos realizar primeiro. Para isso, é necessário entender a ordem correta a ser
+            seguida. Primeiramente, sempre começamos por radiciação e potenciação. Caso apareçam
+            essas duas operações ao mesmo tempo dentro de uma mesma expressão algébrica,
+            calculamo-las na ordem da esquerda para a direita. Encontrando todas as potências e
+            todos os radicais, as próximas operações em ordem de prioridade são a multiplicação e a
+            divisão. Da mesma forma, operações com mesmo grau de prioridade são sempre calculadas da
+            esquerda para a direita, o que acontece com a multiplicação e a divisão. Na ausência de
+            multiplicação e divisão na expressão numérica, calculamos, então, a adição e a subtração
+            dos termos. Caso existam as duas operações, calculamo-las na ordem em que aparecerem até
+            encontrarmos um resultado final. Resumidamente:
+          </p>
+          <ol>
+            <li>Radiciação ou Potenciação;</li>
+            <li>Divisão ou Multiplicação;</li>
+            <li>Adição ou Subtração;</li>
+          </ol>
+          <h2 id="uso-dos-simbolos-nas-expressoes-numericas">
+            Uso dos Símbolos nas Expressões Numéricas
+          </h2>
+          <p>
+            Além das operações em si, é bastante comum também a utilização de símbolos para mostrar
+            a ordem de prioridade em que devemos fazê-las. São eles os parênteses ( ), os colchetes
+            [ ] e as chaves { }.
+          </p>
+          <p>
+            Nesse caso, precisamos nos atentar, primeiro, à ordem de prioridade desses símbolos
+            para, depois, atentar-nos à ordem de prioridade das operações que estão entre esses
+            símbolos. Resolver expressões numéricas exige um cuidado, pois há uma prioridade na
+            ordem das operações, começando pelos símbolos, resolvendo:
+          </p>
+          <ul>
+            <li>Primeiro, as operações que estão dentro do parêntese;</li>
+            <li>Depois, as operações que estão entre colchetes;</li>
+            <li>Por fim, as operações que estão entre chaves, nessa ordem.</li>
+          </ul>
+          <h2 id="passo-a-passo-para-resolver-expressoes-numericas">
+            Passo a Passo para Resolver Expressões Numéricas
+          </h2>
+          <p>Dada a expressão \(2 + (5+4):3 - {4} + 9] 4 \), vamos resolver passo a passo:</p>
+          <p>
+            No primeiro passo, resolvemos a expressão dentro dos parênteses \( (5+4) \), que resulta
+            em \( 9 \).
+          </p>
+          \[ [2 + 9:3 - \sqrt{4} + 9] \div 4 \]
+          <p>Aplicamos a raiz quadrada a \( {4} \), que resulta em \( 2 \).</p>
+          \[ [2 + 9 \div 3 - 2 + 9] \div 4 \]
+          <p>Em seguida, resolvemos a divisão \( 9 3 \), que resulta em \( 3 \).</p>
+          \[ [2 + 3 - 2 + 9] \div 4 \]
+          <p>Continuando, realizamos a adição \( 2 + 3 \), que resulta em \( 5 \).</p>
+          \[ [5 - 2 + 9] \div 4 \]
+          <p>Realizando as operações dentro da chave:</p>
+          \[ [3 + 9] \div 4 \]
+          <p>Em seguida, realizamos a adição \( 3 + 9 \), que resulta em \( 12 \).</p>
+          \[ 12 \div 4 \]
+          <p>Finalmente, realizamos a divisão \( 12 4 \), que resulta em \( 3 \).</p>
+          \[ 3 \]
+          <p>Portanto, o resultado da expressão é \( 3 \).</p>
+          <h3 id="exemplo">Exemplo</h3>
+          <p>
+            Observe outro exemplo: \[ 20 \div \sqrt{4} \cdot [-9 + 12 \div (-2 + 5)] - [7 \cdot (-3)
+            - 16 \div (-2) + 2] \]
+          </p>
+          <p>
+            No primeiro passo, resolvemos a expressão dentro dos parênteses \( (-2 + 5) \), que
+            resulta em \( 3 \):
+          </p>
+          \[ 20 \div \sqrt{4} \cdot [-9 + 12 \div 3] - [7 \cdot (-3) - 16 \div (-2) + 2] \]
+          <p>Em seguida, resolvemos a divisão \( 12 3 \), que resulta em \( 4 \):</p>
+          \[ 20 \div \sqrt{4} \cdot [-9 + 4] - [7 \cdot (-3) - 16 \div (-2) + 2] \]
+          <p>Continuando, realizamos a operação \( {4} \), que resulta em \( 2 \):</p>
+          \[ 20 \div 2 \cdot [-9 + 4] - [7 \cdot (-3) - 16 \div (-2) + 2] \]
+          <p>
+            Realizamos a subtração dentro da primeira chave \( -9 + 4 \), que resulta em \( -5 \):
+          </p>
+          \[ 20 \div 2 \cdot [-5] - [7 \cdot (-3) - 16 \div (-2) + 2] \]
+          <p>Em seguida, resolvemos a divisão \( 20 2 \), que resulta em \( 10 \):</p>
+          \[ 10 \cdot [-5] - [7 \cdot (-3) - 16 \div (-2) + 2] \]
+          <p>Realizamos a multiplicação \( 10 (-5) \), que resulta em \( -50 \):</p>
+          \[ -50 - [7 \cdot (-3) - 16 \div (-2) + 2] \]
+          <p>
+            Continuando, resolvemos as operações dentro da segunda chave \( 7 (-3) \), que resulta
+            em \( -21 \):
+          </p>
+          \[ -50 - [-21 - 16 \div (-2) + 2] \]
+          <p>Em seguida, realizamos a divisão \( 16 (-2) \), que resulta em \( -8 \):</p>
+          \[ -50 - [-21 - (-8) + 2] \]
+          <p>Realizamos a subtração \( -21 - (-8) \), que resulta em \( -13 \):</p>
+          \[ -50 - [-13 + 2] \]
+          <p>Realizamos a adição \( -13 + 2 \), que resulta em \( -11 \):</p>
+          \[ -50 - (-11) \]
+          <p>Por fim, realizamos a subtração \( -50 - (-11) \), que resulta em \( -39 \):</p>
+          <p>O resultado final da expressão é \( -39 \).</p>
+          <h2 id="exercicios">Exercícios</h2>
+          <ol>
+            <li>
+              Resolva as expressões:
+              <ol>
+                <li>\( 10 + 20 - (7 9) + 35 7 - 13 \)</li>
+                <li>\( 8 + (6 5 - 49 7) + 41 - 37 \)</li>
+                <li>\( -90 + [(45 - 23 2 + 5) 4] \)</li>
+                <li>\( [25 - 81 (21 + 36 6)] - 33 \)</li>
+                <li>\( 29 - 23 - {[4 5 (13 - 10) 2] 4} 5 \)</li>
+                <li>\( 7 + 5 - 8 + 10 (-24) 3 + 9 - 3 \)</li>
+                <li>\( 25 + 12 - [(12.9) - 2 3 + 9] \)</li>
+                <li>\( [(-19 + 6 - 3 8) + 24 8 + 9] - 10 \)</li>
+                <li>\( 17 + 13 - 32 4 + (19 2 - 64 4) + 7 5 \)</li>
+                <li>\( [(9 + 15 3 - 49 7) + 42 - 8] 2 - 30 \)</li>
+                <li>\( [84 - [56 + (3 8) (2 + 4 + 5 + 1)]] 2 \)</li>
+                <li>\( {81 9 [15 3 - 10 + (49 7 + 5 3)]} + 5 \)</li>
+                <li>\( 14 + {5 + 9 - [12 3 + (21 5 + 17 3 - 108 9) 6] + 4 9} - 6 5 \)</li>
+              </ol>
+            </li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/08-fracao.html">← Fração</a
+            ><a class="next" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+              >Produtos Notáveis e Fatoração →</a
+            >
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#ordem-das-operacoes">Ordem das Operações</a
+          ><a href="#uso-dos-simbolos-nas-expressoes-numericas"
+            >Uso dos Símbolos nas Expressões Numéricas</a
+          ><a href="#passo-a-passo-para-resolver-expressoes-numericas"
+            >Passo a Passo para Resolver Expressões Numéricas</a
+          ><a href="#exemplo">Exemplo</a><a href="#exercicios">Exercícios</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

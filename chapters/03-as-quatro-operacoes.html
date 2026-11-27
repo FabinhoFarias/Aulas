@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>3. As quatro operações</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link active" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 3</div>
+        <article>
+          <h1>As quatro operações</h1>
+          <p>
+            As operações básicas em Matemática são os processos mais elementares realizados entre
+            números: adição, subtração, multiplicação e divisão. Já foi visto no tópico passado um
+            pouco sobre essas operações mas nesta seção eu irei detalhar elas um pouco mais. Cada
+            uma dessas operações possui propriedades que podem ser exploradas para facilitar
+            cálculos e compreensão.
+          </p>
+          <h2 id="adicao">Adição</h2>
+          <p>
+            A adição envolve a soma e é representada pelo símbolo \(+\). A estrutura básica é \(a +
+            b = c\), onde \(c\) é a soma de dois números reais \(a\) e \(B\). Lemos "\(a\) mais
+            \(b\) é igual a \(c\)".
+          </p>
+          <h3 id="exemplos">Exemplos:</h3>
+          <ul>
+            <li>\(1 + 1 = 2\)</li>
+            <li>\(40 + 50 = 90\)</li>
+            <li>\(x + 2x = 3x\)</li>
+          </ul>
+          <p>
+            Com mais detalhes, observe a soma \(2 + 3\) sendo processada passo a passo. Incialmente
+            marca-se o ponto de inicio, o \(2\) na reta
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-014.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>Tendo marcado o \(2\), iremos somar 1 e deslocar para a direita chegando no \(3\)</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-015.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>Repete-se esse passo mais duas vezes até chegar no \(5\)</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-016.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>E por último</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-017.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Observe que, neste exemplo o que foi feito foi um <strong>deslocamento</strong> na reta
+            real. Essa ideia pode ser extendida de forma mais genérica. Em uma análise mais
+            elementar dessa operação, observe a reta numérica onde se pretende somar \(a\) e \(b\),
+            o que vai ser feito é um <strong>deslocamento</strong> de \(b\) posições partindo de
+            \(a\):
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-018.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p><span class="caption">Representação da operação de soma de \(a+b\).</span></p>
+          <h4 id="propriedades">Propriedades</h4>
+          <ul>
+            <li><strong>Comutatividade:</strong> \(A + B = B + A\)</li>
+            <li><strong>Associatividade:</strong> \((A + B) + C = A + (B + C)\)</li>
+            <li><strong>Elemento neutro:</strong> \(A + 0 = A\)</li>
+          </ul>
+          <h2 id="subtracao">Subtração</h2>
+          <p>
+            A subtração envolve a diferença entre dois números e é representada pelo símbolo \(-\).
+            A estrutura básica da subtração é \(a - b = c\), onde \(a\) e \(b\) são números reais e
+            \(c\) é o resultado da subtração. Lemos "\(a\) menos \(b\) é igual a \(c\)". Ao realizar
+            uma subtração, tambem realizaremos deslocamentos de maneira análoga à adição mas para o
+            sentido oposto: a esquerda.
+          </p>
+          <h3 id="exemplos-2">Exemplos:</h3>
+          <ul>
+            <li>\(3 - 1 = 2\)</li>
+            <li>\(50 - 40 = 10\)</li>
+            <li>\(5x - 2x = 3x\)</li>
+          </ul>
+          <p>
+            Com mais detalhes, observe a subtração \(5 - 3\) sendo processada passo a passo.
+            Inicialmente, marca-se o ponto de início, o \(5\) na reta.
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-019.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>Tendo marcado o \(5\), iremos subtrair algumas unidades até chegar no \(2\)</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-020.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-021.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>E, por último, subtraindo mais 1, chegamos ao \(3\).</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-022.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Observe que, neste exemplo, o que foi feito foi um <strong>deslocamento</strong> à
+            esquerda na reta numérica. Agora, podemos generalizar esse conceito: ao realizar a
+            subtração de \(b\) a partir de \(a\), o que ocorre é um <strong>deslocamento</strong> de
+            \(b\) posições para a esquerda partindo de \(a\).
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-023.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p><span class="caption">Representação da operação de subtração \(a-b\).</span></p>
+          <h4 id="propriedades-2">Propriedades</h4>
+          <ul>
+            <li>
+              <strong>Comutatividade:</strong> A subtração <strong>não</strong> é comutativa, ou
+              seja, \(a - b b - a\).
+            </li>
+            <li>
+              <strong>Associatividade:</strong> A subtração <strong>não</strong> é associativa, ou
+              seja, \((a - b) - c a - (b - c)\).
+            </li>
+            <li><strong>Elemento neutro:</strong> \(a - 0 = a\).</li>
+          </ul>
+          <h2 id="multiplicacao">Multiplicação</h2>
+          <p>
+            A multiplicação envolve a soma repetida de um mesmo número e é representada pelo símbolo
+            \(\) ou pelo ponto \(\). A estrutura básica é \(a b = c\), onde \(c\) é o produto de
+            dois números reais \(a\) e \(b\). Lemos "\(a\) vezes \(b\) é igual a \(c\)".
+          </p>
+          <h3 id="exemplos-3">Exemplos:</h3>
+          <ul>
+            <li>\(2 3 = 6\)</li>
+            <li>\(4 5 = 20\)</li>
+            <li>\(x 2x = 2x^2\)</li>
+          </ul>
+          <p>
+            Considere o cálculo de \(2 3\). Podemos interpretá-lo como a soma repetida de \(2\),
+            três vezes: \[ 2 \times 3 = 2 + 2 + 2 = 6. \]
+          </p>
+          <p>
+            Na reta numérica, podemos visualizar a multiplicação como somas sucessivas de \(2\).
+            Observe a primeira soma:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-024.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>a segunda soma</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-025.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>e por fim a terceira soma</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-026.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Com mais detalhes, considere o cálculo de \(a b\). Podemos interpretá-lo como a soma
+            repetida de \(a\), \(b\) vezes:
+          </p>
+          \[ a \times b = \underbrace{a + a + \cdots + a}_{b \text{ vezes}}. \]
+          <p>
+            Na reta numérica, podemos visualizar a multiplicação como somas sucessivas. Começamos em
+            \(0\) e deslocamos \(a\) unidades \(b\) vezes:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-027.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p><span class="caption">Representação da operação de multiplicação \(a b\).</span></p>
+          <h4 id="propriedades-3">Propriedades</h4>
+          <ul>
+            <li><strong>Comutatividade:</strong> \(a b = b a\)</li>
+            <li><strong>Associatividade:</strong> \((a b) c = a (b c)\)</li>
+            <li><strong>Elemento neutro:</strong> \(a 1 = a\)</li>
+            <li><strong>Elemento nulo:</strong> \(a 0 = 0\)</li>
+          </ul>
+          <p>
+            <strong>Nota:</strong> É importante que os alunos pratiquem a tabuada para maior
+            agilidade. Assista ao
+            <a href="https://youtu.be/dSvQnPtKiVg?si=5Wu4eYRc6QvQlpOj">vídeo com dicas de tabuada</a
+            >.
+          </p>
+          <h2 id="divisao">Divisão</h2>
+          <p>
+            A divisão é uma das operações fundamentais da matemática, representada pelo símbolo \(
+            \) ou pela barra oblíqua \( / \). A estrutura básica é dada por \( A B = C \), onde:
+          </p>
+          <ul>
+            <li>\( A \) é o dividendo;</li>
+            <li>
+              \( B \) é o divisor, com a condição \( B 0 \), pois a divisão por zero é indefinida;
+            </li>
+            <li>\( C \) é o quociente, ou seja, o resultado da divisão de \( A \) por \( B \).</li>
+          </ul>
+          <p>
+            Quando \( A \) e \( B \) são números inteiros e \( B \) não divide \( A \) exatamente, o
+            resultado pode ser expresso como um número decimal ou como uma fração irredutível.
+          </p>
+          <h3 id="exemplos-4">Exemplos:</h3>
+          <ul>
+            <li>\( 27 9 = 3 \)</li>
+            <li>\( 20 8 = 2,5 \) (ou \( {5}{2} \) em forma de fração)</li>
+          </ul>
+          <h4 id="propriedades-4">Propriedades</h4>
+          <ul>
+            <li>
+              <strong>Não comutatividade:</strong> A divisão <strong>não</strong> é comutativa, ou
+              seja, a ordem dos números importa. Por exemplo, \( A B B A \) em geral, exceto quando
+              \( A = B \) e \( B 0 \).
+            </li>
+            <li>
+              <strong>Elemento neutro:</strong> O número \( 1 \) é o elemento neutro da divisão.
+              Isso significa que para qualquer número \( A 0 \), \( A 1 = A \).
+            </li>
+            <li>
+              <strong>Divisão por si mesmo:</strong> Para qualquer número \( A 0 \), temos \( A A =
+              1 \).
+            </li>
+            <li>
+              <strong>Divisão por zero:</strong> A divisão por \( 0 \) é indefinida, pois não existe
+              um número que, multiplicado por \( 0 \), resulte em um número diferente de \( 0 \).
+            </li>
+            <li>
+              <strong>Não associatividade:</strong> A divisão <strong>não</strong> é associativa, ou
+              seja, em geral, \( (A B) C A (B C) \).
+            </li>
+          </ul>
+          <p>
+            No próximo tópico veremos como fazer a divisão de maneira manual por meio de um
+            algorítmo.
+          </p>
+          <h3 id="algoritmo-de-divisao">Algoritmo de divisão</h3>
+          <p>
+            O algoritmo de divisão é bastante simples. Vejamos um exemplo com a divisão \(921 3\). O
+            primeiro passo é organizar a conta, observe abaixo:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-028.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Logo depois, iremos marcar cada casa decimal do dividendo no sentido
+            <strong>esquerda \(->\) direita</strong> e observar se o
+            <strong>número encontrado é maior do que o divisor</strong>. Observe que o primeiro
+            número marcado é o \(9\):
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-029.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Observe que \(9\) é maior que \(3\). Como isso acontece, então precisamos achar o maior
+            número que é possível multiplicar o \(3\) em que o resultado seja menor do que \(9\) ou
+            igual a \(9\). No caso de ser menor que \(9\), a parte que falta, o resto,
+            obrigatoriamente deve ser menor do que \(3\).
+          </p>
+          <p>
+            Observe que o número que atende a esses critérios acima é o \(3\), porquê \(3.3 = 9\).
+            Após encontrar este número, anote-o.
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-030.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Após anotar, é necessário mutiplicar o resultado anotado pelo divisor e subtrair do
+            número marcado. Observe que é \(3.3 = 9\):
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-031.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            O algorítmo se encerra quando chegarmos no último digito e repetir a mesma sequência de
+            passos acima. Observe os outros passos da conta:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-032.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            No passo acima houve um "problema". Diferente do \(9\), encontramos o próximo número o
+            \(2\) e observe que ele é menor que o divisor, o \(3\). Quando isso acontecer, deixe o
+            número marcado e selecione simultaneamente o próximo número e adicione um \(0\) no
+            resultado. Caso esse "problema" não aconteça, o algoritmo continua normalmente como foi
+            feito no passo anterior.
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-033.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Observe que o número selecionado agora é o \(21\). Como o \(21\) é maior do que o \(3\),
+            agora os outros passos podem ser realizados. Adicionamos o \(7\) no resultado.
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-034.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>Após adicionar, segue com a subtração.</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-035.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            Observe que não temos mais número para realizar os passos descritos acima. O algoritmo
+            para quando todos os passos descritos são realizados no último número e o resto não seja
+            maior do que o divisor. Como o algoritmo parou, observa se o resultado anotado e ele
+            será a resposta da operação. Para este exemplo a resposta é igual a \(37\).
+          </p>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/02-conjuntos.html">← Conjuntos</a
+            ><a class="next" href="../chapters/04-potenciacao-e-radiciacao.html"
+              >Potenciação e Radiciação →</a
+            >
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#adicao">Adição</a><a href="#exemplos">Exemplos:</a
+          ><a href="#propriedades">Propriedades</a><a href="#subtracao">Subtração</a
+          ><a href="#exemplos-2">Exemplos:</a><a href="#propriedades-2">Propriedades</a
+          ><a href="#multiplicacao">Multiplicação</a><a href="#exemplos-3">Exemplos:</a
+          ><a href="#propriedades-3">Propriedades</a><a href="#divisao">Divisão</a
+          ><a href="#exemplos-4">Exemplos:</a><a href="#propriedades-4">Propriedades</a
+          ><a href="#algoritmo-de-divisao">Algoritmo de divisão</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

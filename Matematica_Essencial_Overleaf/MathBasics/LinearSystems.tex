@@ -1,0 +1,383 @@
+\chapter{Sistemas Lineares}
+
+\section{O que é um Sistema Linear ?}
+
+Denomina-se \textbf{sistema linear} \(m \times n \) o conjunto \(S\) de \(m\) \textbf{equações lineares} (equações de primeiro grau) em \(n\) incógnitas (variáveis), que pode ser representado assim:\cite{SistemasLinearesUFRGS}
+
+\[
+S = \left\{
+\begin{array}{c}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\
+\vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{array}
+\right.
+\]
+
+Abaixo estão alguns exemplos de sistemas lineares:
+
+\[
+S_1 =
+\left\{
+\begin{array}{c}
+x_1 + 2x_2 - x_3 + 3x_4 = 10 \\
+4x_1 - x_2 + x_3 - x_4 = 5
+\end{array}
+\right.
+\]
+
+\[
+S_2 =
+\left\{
+\begin{array}{c}
+2x + y = 5 \\
+x - 3y = 1
+\end{array}
+\right.
+\]
+
+\[
+S_3 =
+\left\{
+\begin{array}{c}
+x + y + z = 6 \\
+2x - y + z = 3 \\
+x + 2y - z = 2
+\end{array}
+\right.
+\]
+
+\[
+S_4 =
+\left\{
+\begin{array}{c}
+x + y + z = 6 \\
+2x - y + z = 3 \\
+x + 2y - z = 2
+\end{array}
+\right.
+\]
+
+\[
+S_5 =
+\left\{
+\begin{array}{c}
+x + y = 3 \\
+2x - y = 0 \\
+x + 2y = 4 \\
+3x + y = 5 \\
+x - y = -1
+\end{array}
+\right.
+\]
+
+Uma informação interessante e bastante necessária é que cada equação vai fornecer pistas do valor de cada variável a ser descoberta. Em alguns casos em cada equação essa pista vai ser única. Ou seja, se, por exemplo, houver um sistema de \(4\) variáveis, necessariamente precisa-se de pelo menos \(4\) equações diferentes para poder chegar aos valores que substituídos nas variáveis será a solução do sistema.
+
+
+\subsection{Sistema Linear 2x2}
+
+Um Sistema Linear \(2\times 2\) é um conjunto de duas equações lineares que envolvem duas variáveis desconhecidas. As variáveis são comumente representadas por \(x\) e \(y\). O objetivo ao resolver um sistema \(2\times 2\) é encontrar os valores únicos para \(x\) e \(y\) que satisfaçam ambas as equações simultaneamente.
+
+\[
+S =
+\left\{
+\begin{alignedat}{4} % O '4' indica o número de pares de colunas (alinhamento & conteúdo)
+a_{1,1}x & {}+{} & a_{1,2}y & {}& {}={} & b_{1} \\
+a_{1,1}x & {}+{} & a_{2,2}y & {}& {}={} & b_{2} \\
+\end{alignedat}
+\right.
+\]
+
+\subsection{Método da Substituição}
+
+O \textbf{Método da Substituição} é uma técnica eficaz para resolver sistemas de equações lineares. Ele consiste em:
+
+\begin{enumerate}
+    \item Isolar uma das variáveis em uma das equações.
+    \item Substituir a expressão encontrada na outra equação.
+    \item Resolver a nova equação (que agora terá apenas uma variável).
+    \item Usar o valor encontrado para determinar a outra variável.
+\end{enumerate}
+
+Exemplo de Resolução por Substituição: considere o seguinte sistema linear:
+
+\[
+S =
+\left\{
+\begin{array}{l}
+x + y = 7  \quad   \\
+2x - y = 2 \quad 
+\end{array}
+\right.
+\]
+
+Vamos resolvê-lo passo a passo:
+
+\begin{enumerate}
+    \item \textbf{Isolar uma variável em uma das equações:}
+    Vamos isolar $y$ na Equação 1, pois é o mais simples:
+    \[
+    x + y = 7 \implies y = 7 - x
+    \]
+    Chamaremos esta de \textbf{Equação 3}.
+
+    \item \textbf{Substituir a expressão na outra equação:}
+    Agora, substituímos a expressão para $y$ (Equação 3) na Equação 2:
+    \[
+    2x - (7 - x) = 2
+    \]
+
+    \item \textbf{Resolver a nova equação (para $x$):}
+    Vamos simplificar e resolver para $x$:
+    \begin{align*}
+    2x - 7 + x &= 2 \\
+    3x - 7 &= 2 \\
+    3x &= 2 + 7 \\
+    3x &= 9 \\
+    x &= \frac{9}{3} \\
+    x &= 3
+    \end{align*}
+
+    \item \textbf{Usar o valor encontrado para determinar a outra variável:}
+    Com o valor de $x=3$, substituímos na Equação 3 ($y = 7 - x$) para encontrar $y$:
+    \[
+    y = 7 - 3 \implies y = 4
+    \]
+\end{enumerate}
+
+\subsubsection*{Solução do Sistema}
+A solução do sistema é o par ordenado $(x, y) = (3, 4)$.
+
+\subsubsection*{Verificação da Solução}
+Para garantir que a solução está correta, substituímos $x=3$ e $y=4$ nas equações originais:
+\begin{itemize}
+    \item \textbf{Equação 1:} $x + y = 7 \implies 3 + 4 = 7$ \quad (\checkmark Verdadeiro)
+    \item \textbf{Equação 2:} $2x - y = 2 \implies 2(3) - 4 = 6 - 4 = 2$ \quad (\checkmark Verdadeiro)
+\end{itemize}
+Como ambos os valores satisfazem as duas equações, a solução está correta.
+
+\subsection{Sistema Linear 3x3}
+
+Um sistema linear \(3\times 3\) é um conjunto de três equações lineares com três variáveis desconhecidas. As variáveis são geralmente representadas por x, y e z. O objetivo de resolver um sistema \(3\times 3\) é encontrar os valores de \((x, y , z)\) que satisfaçam simultaneamente todas as três equações. Cada elemento \(a_{i,j}\) do sistema é o coeficiente da variável e o \(b_{i}\) é o resultado da equação, como no sistema abaixo de forma generalizada:
+
+\[
+S =
+\left\{
+\begin{alignedat}{4} % O '4' indica o número de pares de colunas (alinhamento & conteúdo)
+a_{1,1}x & {}+{} & a_{1,2}y & {}+{} & a_{1,3}z & {}={} & b_{1} \\
+a_{1,1}x & {}+{} & a_{2,2}y & {}+{} & a_{2,3}z & {}={} & b_{2} \\
+a_{3,1}x & {}+{} & a_{3,2}y & {}+{} & a_{3,3}z & {}={} & b_{3}
+\end{alignedat}
+\right.
+\]
+
+
+Abaixo está um exemplo de sistema linear \(3\times 3\):
+
+\[
+S =
+\left\{
+\begin{alignedat}{4} % O '4' indica o número de pares de colunas (alinhamento & conteúdo)
+  x & {}+{} &  y & {}+{} & 5z & {}={} & 28 \\
+2x & {}+{} & 3y & {}+{} & 4z & {}={} & 28 \\
+3x & {}+{} & 10y & {}+{} & 2z & {}={} & 33
+\end{alignedat}
+\right.
+\]
+
+Naturalmente surge a necessidade de utilizar alguma técnica para poder encontrar os valores de \((x, y , z)\) que satisfazem o sistema. 
+
+\subsection{Eliminação Gaussiana}
+
+% https://www.ufrgs.br/reamat/CalculoNumerico/livro-sci/sdsl-eliminacao_gaussiana.html
+
+A \textbf{eliminação gaussiana}, também conhecida como \textbf{escalonamento}, é um método para resolver sistemas lineares. Este método consiste em manipular o sistema através de determinadas operações elementares, transformando a \textbf{matriz estendida} do sistema em uma \textbf{matriz triangular} (chamada de matriz escalonada do sistema). Uma vez, triangularizado o sistema, a solução pode ser obtida via \textbf{substituição regressiva}. Naturalmente estas operações elementares devem preservar a solução do sistema e consistem em\cite{EliminacaoGaussiana}
+
+\begin{enumerate}
+    \item [\textbf{1.}] Multiplicação de um linha por uma constante não nula;
+    \item [\textbf{2.}] Substituição de uma linha por ela mesma somada a um múltiplo de outra linha; 
+    \item [\textbf{3.}] Permutação de duas linhas.
+\end{enumerate}
+
+Para poder aplicar essas regras, primeiramente é necessário escrever a \textbf{matriz estendida} do sistema, onde seus elementos \(a_{i,j}\) serão os coeficientes que estão nas linhas das equações com a adição da coluna de resultados \(b_{i}\): 
+
+
+\[
+S =
+\left\{
+\begin{alignedat}{4}
+a_{1,1}x & {}+{} & a_{1,2}y & {}+{} & a_{1,3}z & {}={} & b_{1} \\
+a_{2,1}x & {}+{} & a_{2,2}y & {}+{} & a_{2,3}z & {}={} & b_{2} \\
+a_{3,1}x & {}+{} & a_{3,2}y & {}+{} & a_{3,3}z & {}={} & b_{3}
+\end{alignedat}
+\right.
+\quad \text{e sua matriz aumentada:} \quad % \quad para espaçamento horizontal
+\begin{bmatrix}
+a_{1,1} &  a_{1,2} & a_{1,3} & \vdots a_{1,4} = b_{1} \\
+a_{2,1} &  a_{2,2} & a_{2,3} & \vdots a_{2,4} = b_{2} \\
+a_{3,1} &  a_{3,2} & a_{3,3} & \vdots a_{3,4} = b_{3}
+\end{bmatrix}
+\]
+
+Nosso objetivo final é poder fazer as manipulações na matriz e encontrar uma nova matriz onde abaixo da diagonal principal todos os elementos sejam iguais a \(0\). Algo do tipo:
+
+\[
+\text{Matriz aumentada após manipulações} \to
+\begin{bmatrix}
+a_{1,1} &  a_{1,2} & a_{1,3} & \vdots & a_{1,4} \\
+0       &  a_{2,2} & a_{2,3} & \vdots & a_{2,4} \\
+0       &  0       & a_{3,3} & \vdots & a_{3,4}
+\end{bmatrix}
+\]
+
+
+Quando isso acontecer, a matriz pode ser reescrita como um sistema linear que equivale ao primeiro, só que escalonado:
+
+\[
+S' =
+\left\{
+\begin{alignedat}{4}
+a_{1,1}x & {}+{} & a_{1,2}y & {}+{} & a_{1,3}z & {}={} & a_{1,4} \\
+0x       & {}+{} & a_{2,2}y & {}+{} & a_{2,3}z & {}={} & a_{2,4} \\
+0x       & {}+{} & 0y       & {}+{} & a_{3,3}z & {}={} & a_{3,4}
+\end{alignedat}
+\right.
+\quad \to \quad % Texto e seta de transformação
+S' =
+\left\{
+\begin{alignedat}{4}
+a_{1,1}x & {}+{} & a_{1,2}y & {}+{} & a_{1,3}z & {}={} & a_{1,4} \\
+         &       & a_{2,2}y & {}+{} & a_{2,3}z & {}={} & a_{2,4} \\
+         &       &          &       & a_{3,3}z & {}={} & a_{3,4}
+\end{alignedat}
+\right.
+\]
+
+
+
+Observe que na ultima linha há dois zeros, e, portanto, podemos montar a equação \(a_{3,3}z = a_{3,4}\), ou seja, sabemos que \(z = \frac{a_{3,4}}{a_{3,3}}\) e com essa informação iremos substituir na linha \(2\) e encontrar o valor de \(y\) e com isso substituir na linha \(1\) com os valores de \(z\) e \(y\). Esta técnica não é restrita para sistemas \(3\times 3\), mas para quaisquer sistemas lineares. Veja o funcionamento no sistema abaixo:
+
+
+\[
+S =
+\left\{
+\begin{alignedat}{4}
+ x & {}+{} &   y & {}+{} & 5z & {}={} & 28 \\
+2x & {}+{} &  3y & {}+{} & 4z & {}={} & 28 \\
+3x & {}+{} & 10y & {}+{} & 2z & {}={} & 33
+\end{alignedat}
+\right.
+\quad \text{e sua matriz aumentada é} \quad % \quad para espaçamento horizontal
+\begin{bmatrix}
+1 &   1 & 5 & 28 \\
+2 &   3 & 4 & 28 \\
+3 &  10 & 2 & 33
+\end{bmatrix}
+\]
+
+O primeiro passo é provocar o \(0\) no elemento \(a_{2,1}\), para isso iremos substituir a linha \(2\) por ela menos \(2\) vezes a linha \(1\). 
+
+\[
+\begin{bmatrix}
+1            &             1 & 5         & 28 \\
+2 - 2\cdot1  &    3-2 \cdot1 & 4-2\cdot5 & 28-2\cdot28 \\
+3            &            10 &         2 & 33
+\end{bmatrix}
+\quad \to \quad % \quad para espaçamento horizontal, \to para a seta
+\begin{bmatrix}
+1            &    1 &   5 &    28 \\
+0            &    1 &  -6 &   -28 \\ % Resultado dos cálculos da linha anterior
+3            &   10 &   2 &    33
+\end{bmatrix}
+\]
+
+O segundo passo é provocar o \(0\) no elemento \(a_{3,1}\), para isso iremos substituir a linha \(3\) por ela menos \(3\) vezes a linha \(1\). 
+
+\[
+\begin{bmatrix}
+    1  &   1 &  5 &  28 \\
+    0  &   1 & -6 & -28 \\
+    3 - 3\cdot1  &    10-3 \cdot1 & 2-3\cdot5 & 33-3\cdot28 \\
+\end{bmatrix}
+\quad \to \quad % \quad para espaçamento horizontal, \to para a seta
+\begin{bmatrix}
+    1  &   1 &   5 &  28 \\
+    0  &   1 &  -6 & -28 \\
+    0  &   7 & -13 & -51
+\end{bmatrix}
+\]
+
+O terceiro passo é provocar o \(0\) no elemento \(a_{3,2}\), para isso iremos substituir a linha \(3\) por ela menos \(7\) vezes a linha \(2\). 
+
+\[
+\begin{bmatrix}
+    1  &   1 &  5 &  28 \\
+    0  &   1 & -6 & -28 \\
+    0 - 7\cdot0  &    7-7 \cdot1 & -13-7\cdot(-6) & -51-7\cdot(-28) \\
+\end{bmatrix}
+\quad \to \quad % \quad para espaçamento horizontal, \to para a seta
+\begin{bmatrix}
+    1  &   1 &   5 &  28 \\
+    0  &   1 &  -6 & -28 \\
+    0  &   0 &  29 & 145
+\end{bmatrix}
+\]
+
+Pronto, nosso objetivo foi alcançado pois manipulamos a matriz e conseguimos encontrar a matriz triangular. Nesse ponto, iremos fazer a substituição regressiva com o seguinte sistema:
+
+\[
+S =
+\left\{
+\begin{alignedat}{4} % O '4' indica o número de pares de colunas (alinhamento & conteúdo)
+1x & {}+{} & 1y & {}+{} &  5z & {}={} & 28 \\
+           &    & 1y & {}-{} & 6z & {}={} & -28 \\
+           &    &          &       & 29z & {}={} & 145
+\end{alignedat}
+\right.
+\]
+
+Começando a substituição regressiva na linha \(3\) para encontrar o valor de \(z\):
+
+\begin{align*}
+29z = 145 \therefore & \\
+z = \frac{145}{29} \therefore&  \\
+z = 5
+\end{align*}
+
+Como o valor de \(z\) já é sabido, iremos substitui-lo na linha \(2\) e encontrar o valor de \(y\)
+
+\begin{align*}
+1y - 6z &= -28       \\
+1y - 6\cdot5 &= -28  \\
+1y - 30 &= -28       \\
+1y      &= -28 + 30  \\
+y      &= 2 \\
+\end{align*}
+
+Como os valores de \(z\) e \(y\) já são sabidos, iremos encontrar o de \(x\) usando a linha \(1\):
+
+\[
+\begin{aligned} % Usamos 'aligned' dentro de '\[ ... \]' para centralizar o bloco
+x + y + 5z = 28  &       \\
+x + 2 + 5\cdot5 = 28  &  \\
+x + 2 + 25 = 28  &       \\
+x + 27 = 28  &           \\
+x = 28 - 27  &           \\
+x = 1
+\end{aligned}
+\]
+
+Finalizamos descobrindo os valores de \((x, y , z)\) que satisfazem o sistema:
+
+\[(x, y , z) = (1, 2 , 5)\]
+
+\begin{thebibliography}{99}
+    \bibitem{SistemasLinearesUFRGS}
+    UNIVERSIDADE FEDERAL DO RIO GRANDE DO SUL. \textit{Pré-Cálculo - Um Livro Colaboraivo}. Porto Alegre: Instituto de Matemática da UFRGS, 2023. Disponível em: \url{https://www.ufrgs.br/reamat/PreCalculo/livro/livro.pdf}. Acesso em: 17 maio 2025.
+    \bibitem{EliminacaoGaussiana}
+    UNIVERSIDADE FEDERAL DO RIO GRANDE DO SUL. Instituto de Matemática da UFRGS, 2023. Disponível em: \url{https://www.ufrgs.br/reamat/CalculoNumerico/livro-sci/sdsl-eliminacao_gaussiana.html}. Acesso em: 23 maio 2025.
+
+        
+
+\end{thebibliography}

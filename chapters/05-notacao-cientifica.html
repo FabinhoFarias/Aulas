@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>5. Notação Científica</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link active" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 5</div>
+        <article>
+          <h1>Notação Científica</h1>
+          <p>
+            A notação científica é uma forma de representar números muito grandes ou muito pequenos
+            de maneira mais compacta e prática. Ela utiliza potências de base \(10\) para
+            simplificar a escrita e facilitar cálculos. A notação científica segue o formato:
+          </p>
+          \[N = \pm{\ a} \times 10^b\]
+          <p>Onde:</p>
+          <ul>
+            <li>
+              \(a\) é o coeficiente, um número real tal que \(1 |a| < 10\). Ou seja, o \(a\) é um
+              número Real que precisa ser maior ou igual a 1 e menor que 10, podendo ser positivo ou
+              negativo;
+            </li>
+            <li>
+              \(b\) é o expoente, um número inteiro que indica quantas casas decimais o ponto deve
+              ser deslocado.
+            </li>
+          </ul>
+          <p>Por exemplo:</p>
+          <ul>
+            <li>O número \(300.000\) pode ser escrito como \(3 10^5\);</li>
+            <li>O número \(0,00045\) pode ser escrito como \(4,5 10^{-4}\).</li>
+          </ul>
+          <h2 id="como-colocar-numeros-em-notacao-cientifica">
+            Como colocar números em notação científica?
+          </h2>
+          <p>Basicamente, há duas possibilidades:</p>
+          <h3 id="numeros-com-virgula">Números com vírgula</h3>
+          <p>Para converter números com vírgula (ou números decimais) para a notação científica:</p>
+          <ol>
+            <li>Identifique o primeiro dígito significativo (não nulo) do número.</li>
+            <li>
+              Escreva o número na forma \(a 10^b\), onde \(a\) é o número ajustado para que fique
+              entre \(1\) e \(10\).
+            </li>
+            <li>
+              Determine \(b\), que será negativo se o número original for menor que \(1\) e positivo
+              caso contrário.
+            </li>
+          </ol>
+          <p>Exemplo:</p>
+          <ul>
+            <li>
+              O número \(0,00067\) tem o primeiro dígito significativo \(6\). Na notação científica,
+              ele será escrito como \(6,7 10^{-4}\).
+            </li>
+            <li>O número \(0,01\) será escrito como \(1,0 10^{-2}\).</li>
+          </ul>
+          <h3 id="numeros-sem-virgula">Números sem vírgula</h3>
+          <p>Para converter números inteiros grandes (sem vírgula) para a notação científica:</p>
+          <ol>
+            <li>Identifique o primeiro dígito significativo do número.</li>
+            <li>
+              Escreva o número como \(a 10^b\), onde \(a\) é o número ajustado para ficar entre
+              \(1\) e \(10\).
+            </li>
+            <li>
+              Determine \(b\), que será igual à quantidade de casas decimais movidas para posicionar
+              o ponto decimal após o primeiro dígito.
+            </li>
+          </ol>
+          <p>Exemplo:</p>
+          <ul>
+            <li>
+              O número \(450.000\) tem o primeiro dígito significativo \(4\). Na notação científica,
+              ele será escrito como \(4,5 10^5\).
+            </li>
+            <li>O número \(8.900\) será escrito como \(8,9 10^3\).</li>
+          </ul>
+          <h3 id="pratica">Prática</h3>
+          <p>Vamos praticar com alguns exemplos para fixar o aprendizado:</p>
+          <ol>
+            <li>
+              Converta o número \(0,000023\) para notação científica: {quote} Resposta: \(2,3
+              10^{-5}\). {quote}
+            </li>
+            <li>
+              Converta o número \(125.000\) para notação científica: {quote} Resposta: \(1,25
+              10^5\). {quote}
+            </li>
+            <li>
+              Converta o número \(7,89 10^3\) para número decimal: {quote} Resposta: \(7.890\).
+              {quote}
+            </li>
+            <li>
+              Converta o número \(4,56 10^{-2}\) para número decimal: {quote} Resposta: \(0,0456\).
+              {quote}
+            </li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/04-potenciacao-e-radiciacao.html"
+              >← Potenciação e Radiciação</a
+            ><a class="next" href="../chapters/06-multiplos-e-divisores.html"
+              >Múltiplos e Divisores →</a
+            >
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#como-colocar-numeros-em-notacao-cientifica"
+            >Como colocar números em notação científica?</a
+          ><a href="#numeros-com-virgula">Números com vírgula</a
+          ><a href="#numeros-sem-virgula">Números sem vírgula</a><a href="#pratica">Prática</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

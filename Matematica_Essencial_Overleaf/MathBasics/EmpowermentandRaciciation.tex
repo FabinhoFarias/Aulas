@@ -1,0 +1,116 @@
+\chapter{Potenciação e Radiciação}
+
+\section{Potenciação}
+
+Na potenciação, temos a base \(a\) e o expoente \(n\), que resulta na multiplicação de \(a\) por ele mesmo "\(n\)" vezes. 
+
+\[ a^n = \underbrace{a . a .a \cdots . a}_{n \text{ vezes}}. \]
+
+Por exemplo: \(5^3\) vai gerar a multiplicação do 5 por ele mesmo 3 vezes: \(5 \cdot 5 \cdot 5 = 125\). 
+Na seção anterior foi visto a representação da operação de multiplicação, recomendo voltar e olhar novamente. abaixo está a representação da operação de potenciação:
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}[node distance=2cm, every node/.style={draw, circle, minimum size=1cm, align=center}]
+            % Nodes
+            \node (a) {$a$}; % Ponto a
+            \node[right of=a] (a1)  {$a^2$}; % Ponto a+1
+            \node[right of=a1] (a2) {$a^3$}; % Ponto a+2
+            \node[right of=a2] (a3) {$a^4$}; % Ponto a+3
+            \node[right of=a3] (a4) {$a^5$}; % Ponto a+4
+            \node[right of=a4] (a5) {$a^6$}; % Ponto a+5
+            \node[right of=a5] (cdots) {$\cdots$}; % 3 Pontos
+            \node[right of=cdots] (ab) {$a^n$}; % Ponto final a^n
+
+            % Arrows (thicker and larger)
+            \draw[->, thick, >=latex] (a)  -- (a1); % Conexão entre os nós
+            \draw[->, thick, >=latex] (a1) -- (a2);
+            \draw[->, thick, >=latex] (a2) -- (a3);
+            \draw[->, thick, >=latex] (a3) -- (a4);
+            \draw[->, thick, >=latex] (a4) -- (a5);
+            \draw[->, thick, >=latex] (a5) -- (cdots);
+            \draw[->, thick, >=latex] (cdots) -- (ab);
+        \end{tikzpicture}%
+    }
+    \caption{Representação da operação de potenciação de \(a^n\).}
+\end{figure}
+
+\subsection{Propriedades das Potências}
+
+\begin{enumerate}
+    \item \textbf{\(a^0 = 1\):} Qualquer número elevado a 0 é igual a 1. Para entender melhor essa propriedade, \href{https://fabinhofarias.github.io/Aulas/conteudos/MatematicaBasica/demonstracao.html}{clique aqui}. \\
+    \textit{Exemplo:} \(5^0 = 1\).
+    
+    \item \textbf{\(a^1 = a\):} Qualquer número elevado a 1 é igual a ele mesmo, visto que ele será repetido apenas uma vez. \\
+    \textit{Exemplo:} \(3^1 = 3\).
+    
+    \item \textbf{\(a^b \cdot a^c = a^{b+c}\):} Ao multiplicar \(a\) elevado a \(b\) por \(a\) elevado a \(c\), obtemos \(a\) elevado à soma dos expoentes \(b\) e \(c\). \\
+    \textit{Exemplo:} \(2^3 \cdot 2^2 = 2^{3+2} = 2^5 = 32\).
+    
+    \item \textbf{\(a^{-b} = \frac{1}{a^b}\):} Um número elevado a um expoente negativo é equivalente a calcular a recíproca do número elevado ao expoente positivo. \\
+    \textit{Exemplo:} \(2^{-3} = \frac{1}{2^3} = \frac{1}{8}\).
+    
+    \item \textbf{\((a^b)^d = a^{b \cdot d}\):} Ao elevar \(a\) a \(b\) e depois elevar o resultado a \(d\), o resultado será \(a\) elevado ao produto \(b \cdot d\). \\
+    \textit{Exemplo:} \((2^3)^2 = 2^{3 \cdot 2} = 2^6 = 64\).
+    
+    \item \textbf{\((ab)^c = a^c \cdot b^c\):} Quando o produto \(ab\) é elevado a \(c\), ele é equivalente a \(a^c\) multiplicado por \(b^c\). \\
+    \textit{Exemplo:} \((2 \cdot 3)^2 = 2^2 \cdot 3^2 = 4 \cdot 9 = 36\).
+    
+    \item \textbf{\(a^{\frac{b}{c}} = \sqrt[c]{a^b}\):} Um expoente fracionário se torna uma raiz. \\
+    \textit{Exemplo:} \(8^{\frac{2}{3}} = \sqrt[3]{8^2} = \sqrt[3]{64} = 4\).
+\end{enumerate}
+ 
+\section{Radiciação}
+
+A radiciação é uma operação matemática relacionada à potenciação, envolvendo um produto cujos fatores são iguais, isto é, uma “potência”. Nas potências, é dado um número chamado base, que é multiplicado por si mesmo \(n\) vezes (onde \(n\) é o expoente). Na radiciação, é feito o contrário: é dada a potência a fim de encontrar a base.
+
+O radical é o símbolo utilizado para identificar uma radiciação. Nesse contexto, \(n\) é o índice, \(x\) é o radicando, e \(\sqrt[n]{x}\) é a raiz enésima.
+
+\subsection{Definição da Raiz n-ésima}
+
+Na radiciação, o número \(L\) é obtido de acordo com o seguinte princípio: \(L\) é um número que, multiplicado por si mesmo \(n\) vezes, resulta em \(x\), ou seja, \(L^n = x\).
+
+\subsection{Propriedades dos Radicais}
+
+\begin{enumerate}
+    \item Se \(n\) é um número natural, então \(\sqrt[n]{a^n} = a\), onde \(a\) é qualquer número real. \\
+    Isso ocorre porque a raiz enésima de \(a^n\) anula o efeito da exponenciação, retornando o valor original de \(a\). 
+    \textit{Exemplo:} \(\sqrt[3]{2^3} = 2\).
+
+    \item Para \(n\) e \(k\) naturais e \(a > 0\), temos \(\sqrt[n]{a^k} = a^{k/n}\). \\
+    Essa propriedade conecta a operação de radiciação com a potenciação fracionária. O índice da raiz \(n\) se torna o denominador do expoente. 
+    \textit{Exemplo:} \(\sqrt[3]{8^2} = 8^{2/3} = \sqrt[3]{64} = 4\).
+
+    \item \(\sqrt[n]{a \cdot b} = \sqrt[n]{a} \cdot \sqrt[n]{b}\), para \(a, b \geq 0\). A raiz enésima de um produto pode ser calculada separadamente para cada fator, simplificando a resolução de expressões com produtos. \\
+    \textit{Exemplo:} \(\sqrt[2]{4 \cdot 9} = \sqrt[2]{4} \cdot \sqrt[2]{9} = 2 \cdot 3 = 6\).
+
+    \item \(\sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}}\), para \(b \neq 0\). Essa propriedade mostra que a raiz enésima de um quociente pode ser expressa como o quociente das raízes enésimas do numerador e do denominador. É útil para simplificar frações que envolvem raízes. \\
+    \textit{Exemplo:} \(\sqrt[3]{\frac{27}{8}} = \frac{\sqrt[3]{27}}{\sqrt[3]{8}} = \frac{3}{2}\).
+
+    \item \( \left(\sqrt[n]{a^k}\right)^x = a^{k \cdot \frac{x}{n}}\). Combinar radiciação com potenciação permite reescrever expressões de forma mais compacta, calculando diretamente a potência final. \\
+    \textit{Exemplo:} \(\left(\sqrt[2]{2^4}\right)^3 = (2^{4/2})^3 = 2^{4/2 \cdot 3} = 2^6 = 64\).
+
+    \item \(\sqrt[m]{\sqrt[n]{a}} = \sqrt[m \cdot n]{a}\). Essa propriedade simplifica raízes aninhadas, reduzindo-as a uma única raiz com o produto dos índices. É especialmente útil para cálculos envolvendo múltiplas raízes. \\
+    \textit{Exemplo:} \(\sqrt[2]{\sqrt[3]{64}} = \sqrt[6]{64} = 2\).
+\end{enumerate}
+
+\section{Exercícios}
+
+\begin{enumerate}[label=\arabic*$^{\circ}$)]
+    \item Racionalize os denominadores das seguintes frações:
+    \begin{enumerate}[label=\alph*)]
+        \item \(\frac{5}{\sqrt{3}}\)
+        \item \(\frac{1}{\sqrt[3]{12^2}}\)
+        \item \(\frac{3}{\sqrt[5]{3^2} \cdot 3}\)
+        \item \(\frac{2 + \sqrt{3}}{3 - \sqrt{8}}\)
+        \item \(\frac{2\sqrt{3}}{\sqrt{8} - \sqrt{5}}\)
+        \item \(\frac{2\sqrt[4]{3^2}}{\sqrt[4]{3^2} + \sqrt{7}}\)
+        \item \(\frac{\sqrt{5} + 2}{\sqrt{5} - 2} + \frac{\sqrt{5} - 2}{\sqrt{5} + 2}\)
+    \end{enumerate}
+
+
+    
+\end{enumerate}
+
+\newpage

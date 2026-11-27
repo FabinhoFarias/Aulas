@@ -1,0 +1,692 @@
+\chapter{As quatro operações}
+
+As operações básicas em Matemática são os processos mais elementares realizados entre números: adição, subtração, multiplicação e divisão. Já foi visto no tópico passado um pouco sobre essas operações mas nesta seção eu irei detalhar elas um pouco mais. Cada uma dessas operações possui propriedades que podem ser exploradas para facilitar cálculos e compreensão.
+
+\section{Adição}
+
+A adição envolve a soma e é representada pelo símbolo \(+\). A estrutura básica é \(a + b = c\), onde \(c\) é a soma de dois números reais \(a\) e \(B\). Lemos "\(a\) mais \(b\) é igual a \(c\)".
+
+\subsection{Exemplos:}
+\begin{itemize}
+    \item \(1 + 1 = 2\)
+    \item \(40 + 50 = 90\)
+    \item \(x + 2x = 3x\)
+\end{itemize}
+
+Com mais detalhes, observe a soma \(2 + 3\) sendo processada passo a passo. Incialmente marca-se o ponto de inicio, o \(2\) na reta
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 2 com uma seta
+        \draw[->, thick, blue] (2,0.5) -- (2,0); % Seta vermelha apontando para o número 2
+        \node[above] at (2,0.5) {$2$}; % Texto acima da seta indicando o número 2
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+Tendo marcado o \(2\), iremos somar 1 e deslocar para a direita chegando no \(3\)
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 3 com uma seta
+        \draw[->, thick, red] (3,0.5) -- (3,0); % Seta vermelha apontando para o número 2
+        \node[above] at       (3,0.5) {$3$}; % Texto acima da seta indicando o número 2
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+Repete-se esse passo mais duas vezes até chegar no \(5\)
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 3 com uma seta
+        \draw[->, thick, red] (4 ,0.5) -- (4,0); % Seta vermelha apontando para o número 2
+        \node[above] at       (4 ,0.5)   {$4$}; % Texto acima da seta indicando o número 2
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+E por último 
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 3 com uma seta
+        \draw[->, thick, red] (5 ,0.5) -- (5,0); % Seta vermelha apontando para o número 2
+        \node[above] at       (5 ,0.5)   {$5$}; % Texto acima da seta indicando o número 2
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+Observe que, neste exemplo o que foi feito foi um \textbf{deslocamento} na reta real. Essa ideia pode ser extendida de forma mais genérica. Em uma análise mais elementar dessa operação, observe a reta numérica onde se pretende somar \(a\) e \(b\), o que vai ser feito é um \textbf{deslocamento} de \(b\) posições partindo de \(a\):
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}[node distance=2cm, every node/.style={draw, circle, minimum size=1cm, align=center}]
+            % Nodes
+            \node (dots1) {$\cdots$}; % Pontos iniciais antes de a
+            \node[right of=dots1] (a) {$a$}; % Ponto a
+            \node[right of=a] (a1) {$a+1$}; % Ponto a+1
+            \node[right of=a1] (a2) {$a+2$}; % Ponto a+2
+            \node[right of=a2] (a3) {$a+3$}; % Ponto a+3
+            \node[right of=a3] (a4) {$a+4$}; % Ponto a+4
+            \node[right of=a4] (a5) {$a+5$}; % Ponto a+5
+            \node[right of=a5] (dots2) {$\cdots$}; % Pontos intermediários
+            \node[right of=dots2] (ab) {$a+b$}; % Ponto final a+b
+            \node[right of=ab] (dots3) {$\cdots$}; % Pontos finais
+
+            % Arrows (thicker and larger)
+            \draw[->, thick, >=latex] (dots1) -- (a); % Conexão entre os nós
+            \draw[->, thick, >=latex] (a) -- (a1);
+            \draw[->, thick, >=latex] (a1) -- (a2);
+            \draw[->, thick, >=latex] (a2) -- (a3);
+            \draw[->, thick, >=latex] (a3) -- (a4);
+            \draw[->, thick, >=latex] (a4) -- (a5);
+            \draw[->, thick, >=latex] (a5) -- (dots2);
+            \draw[->, thick, >=latex] (dots2) -- (ab);
+            \draw[->, thick, >=latex] (ab) -- (dots3); % Conexão com o nó final
+        \end{tikzpicture}%
+    }
+    \caption{Representação da operação de soma de \(a+b\).}
+\end{figure}
+
+\subsubsection{Propriedades}
+
+\begin{itemize}
+    \item \textbf{Comutatividade:} \(A + B = B + A\)
+    \item \textbf{Associatividade:} \((A + B) + C = A + (B + C)\)
+    \item \textbf{Elemento neutro:} \(A + 0 = A\)
+\end{itemize}
+
+\section{Subtração}
+
+A subtração envolve a diferença entre dois números e é representada pelo símbolo \(-\). A estrutura básica da subtração é \(a - b = c\), onde \(a\) e \(b\) são números reais e \(c\) é o resultado da subtração. Lemos "\(a\) menos \(b\) é igual a \(c\)". Ao realizar uma subtração, tambem realizaremos deslocamentos de maneira análoga à adição mas para o sentido oposto: a esquerda.
+
+\subsection{Exemplos:}
+
+\begin{itemize}
+    \item \(3 - 1 = 2\)
+    \item \(50 - 40 = 10\)
+    \item \(5x - 2x = 3x\)
+\end{itemize}
+
+Com mais detalhes, observe a subtração \(5 - 3\) sendo processada passo a passo. Inicialmente, marca-se o ponto de início, o \(5\) na reta.
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 5 com uma seta
+        \draw[->, thick, blue] (5,0.5) -- (5,0); % Seta azul apontando para o número 5
+        \node[above] at (5,0.5) {$5$}; % Texto acima da seta indicando o número 5
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+Tendo marcado o \(5\), iremos subtrair algumas unidades até chegar no \(2\) 
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 4 com uma seta
+        \draw[->, thick, red] (4,0.5) -- (4,0); % Seta vermelha apontando para o número 4
+        \node[above] at (4,0.5) {$4$}; % Texto acima da seta indicando o número 4
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+\begin{center} % Centraliza o conteúdo
+    % Início da reta numérica
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 3 com uma seta
+        \draw[->, thick, red] (3,0.5) -- (3,0); % Seta vermelha apontando para o número 3
+        \node[above] at (3,0.5) {$3$}; % Texto acima da seta indicando o número 3
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+E, por último, subtraindo mais 1, chegamos ao \(3\).
+
+\begin{center} % Centraliza o conteúdo
+    \begin{tikzpicture}[scale=1.0] % Configura a escala do desenho
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (10.5,0); % Reta que vai de 0 até 10 com uma seta na ponta
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7,8,9,10} % Valores a serem marcados
+        {
+            \draw (\x,0.1) -- (\x,-0.1); % Desenha as marcas verticais
+            \node[below] at (\x,0) {\x}; % Adiciona os números abaixo das marcas
+        }
+        % Destaca o ponto 2 com uma seta
+        \draw[->, thick, red] (2,0.5) -- (2,0); % Seta vermelha apontando para o número 2
+        \node[above] at (2,0.5) {$2$}; % Texto acima da seta indicando o número 2
+    \end{tikzpicture}
+    % Fim da reta numérica
+\end{center}
+
+Observe que, neste exemplo, o que foi feito foi um \textbf{deslocamento} à esquerda na reta numérica. Agora, podemos generalizar esse conceito: ao realizar a subtração de \(b\) a partir de \(a\), o que ocorre é um \textbf{deslocamento} de \(b\) posições para a esquerda partindo de \(a\).
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}[node distance=2cm, every node/.style={draw, circle, minimum size=1cm, align=center}]
+            % Nodes
+            \node (dots1) {$\cdots$}; % Pontos iniciais antes de a
+            \node[right of=dots1] (a)     {$a-b$}; % Ponto a
+            \node[right of=a]     (a1)    {$\cdots$}; % Ponto a-1
+            \node[right of=a1]    (a2)    {$a - 5$}; % Ponto a-2
+            \node[right of=a2]    (a3)    {$a - 4$}; % Ponto a-3
+            \node[right of=a3]    (a4)    {$a - 3$}; % Ponto a-4
+            \node[right of=a4]    (a5)    {$a - 2$}; % Ponto a-5
+            \node[right of=a5]    (dots2) {$a - 1$}; % Pontos intermediários
+            \node[right of=dots2] (ab)    {$a$}; % Ponto final a-b
+            \node[right of=ab]    (dots3) {$\cdots$}; % Pontos finais
+
+            % Arrows (thicker and larger)
+            \draw[->, thick, >=latex] (dots1) -- (a); % Conexão entre os nós
+            \draw[->, thick, >=latex] (a) -- (a1);
+            \draw[->, thick, >=latex] (a1) -- (a2);
+            \draw[->, thick, >=latex] (a2) -- (a3);
+            \draw[->, thick, >=latex] (a3) -- (a4);
+            \draw[->, thick, >=latex] (a4) -- (a5);
+            \draw[->, thick, >=latex] (a5) -- (dots2);
+            \draw[->, thick, >=latex] (dots2) -- (ab);
+            \draw[->, thick, >=latex] (ab) -- (dots3); % Conexão com o nó final
+        \end{tikzpicture}%
+    }
+    \caption{Representação da operação de subtração \(a-b\).}
+\end{figure}
+
+\subsubsection{Propriedades}
+
+\begin{itemize}
+    \item \textbf{Comutatividade:} A subtração \textbf{não} é comutativa, ou seja, \(a - b \neq b - a\).
+    \item \textbf{Associatividade:} A subtração \textbf{não} é associativa, ou seja, \((a - b) - c \neq a - (b - c)\).
+    \item \textbf{Elemento neutro:} \(a - 0 = a\).
+\end{itemize}
+    
+\section{Multiplicação}
+
+A multiplicação envolve a soma repetida de um mesmo número e é representada pelo símbolo \(\times\) ou pelo ponto \(\cdot\). A estrutura básica é \(a \times b = c\), onde \(c\) é o produto de dois números reais \(a\) e \(b\). Lemos "\(a\) vezes \(b\) é igual a \(c\)".
+
+\subsection{Exemplos:}
+
+\begin{itemize}
+    \item \(2 \times 3 = 6\)
+    \item \(4 \times 5 = 20\)
+    \item \(x \cdot 2x = 2x^2\)
+\end{itemize}
+
+Considere o cálculo de \(2 \times 3\). Podemos interpretá-lo como a soma repetida de \(2\), três vezes:  
+\[ 2 \times 3 = 2 + 2 + 2 = 6. \]
+
+Na reta numérica, podemos visualizar a multiplicação como somas sucessivas de \(2\). Observe a primeira soma:
+
+\begin{center} % Centraliza o conteúdo
+    \begin{tikzpicture}[scale=1.0]
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (7.5,0);
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6}
+        {
+            \draw (\x,0.1) -- (\x,-0.1);
+            \node[below] at (\x,0) {\x};
+        }
+        % Destaca o movimento para cada soma
+        \draw[->, thick, blue] (0,0.5) -- (2,0.5); % Primeira soma
+        \node[above] at (1,0.5) {$+2$};
+        \node[above] at (2,0.7) {$2$};
+    \end{tikzpicture}
+\end{center}
+
+a segunda soma
+
+\begin{center} % Centraliza o conteúdo
+    \begin{tikzpicture}[scale=1.0]
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (7.5,0);
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6}
+        {
+            \draw (\x,0.1) -- (\x,-0.1);
+            \node[below] at (\x,0) {\x};
+        }
+        % Destaca o movimento para cada soma
+        \draw[->, thick, blue] (2,0.5) -- (4,0.5); % Segunda soma
+        \node[above] at (3,0.5) {$+2$};
+
+        \node[above] at (4,0.7) {$4$};
+    \end{tikzpicture}
+\end{center}
+
+e por fim a terceira soma
+
+\begin{center} % Centraliza o conteúdo
+    \begin{tikzpicture}[scale=1.0]
+        % Desenha a linha da reta numérica
+        \draw[thick, ->] (0,0) -- (7.5,0);
+        % Adiciona marcas na reta numérica
+        \foreach \x in {0,1,2,3,4,5,6,7}
+        {
+            \draw (\x,0.1) -- (\x,-0.1);
+            \node[below] at (\x,0) {\x};
+        }
+        % Destaca o movimento para cada soma
+
+        \draw[->, thick, blue] (4,0.5) -- (6,0.5); % Terceira soma
+        \node[above] at (5,0.5) {$+2$};
+        \node[above] at (6,0.7) {$6$};
+    \end{tikzpicture}
+\end{center}
+
+Com mais detalhes, considere o cálculo de \(a \times b\). Podemos interpretá-lo como a soma repetida de \(a\), \(b\) vezes:  
+
+\[ a \times b = \underbrace{a + a + \cdots + a}_{b \text{ vezes}}. \]
+
+Na reta numérica, podemos visualizar a multiplicação como somas sucessivas. Começamos em \(0\) e deslocamos \(a\) unidades \(b\) vezes:
+
+\begin{figure}[H] 
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}[node distance=2cm, every node/.style={draw, circle, minimum size=1cm, align=center}]
+            % Nodes
+            \node (dots0) {$\cdots$}; % Pontos iniciais
+            \node[right of=dots0] (dots1) {$0$}; % Ponto 0
+            \node[right of=dots1] (a) {$a$}; % Ponto a
+            \node[right of=a] (a1)  {$2a$}; % Ponto a + a
+            \node[right of=a1] (a2) {$3a$}; % Ponto a + 2a
+            \node[right of=a2] (a3) {$4a$}; % Ponto a + 3a
+            \node[right of=a3] (a4) {$5a$}; % Ponto a + 4a
+            \node[right of=a4] (a5) {$6a$}; % Ponto a + 5a
+            \node[right of=a5] (dots2) {$\cdots$}; % Pontos intermediários
+            \node[right of=dots2] (ab) {$a \times b$}; % Ponto final a \times b
+            \node[right of=ab] (dots3) {$\cdots$}; % Pontos finais
+            
+            % Conectar os pontos iniciais com o 0
+            \draw[->, thick, >=latex] (dots0) -- (dots1); % Conexão entre os três pontos e o zero
+
+            % Arrows (thicker and larger)
+            \draw[->, thick, >=latex] (dots1) -- (a); % Conexão entre os nós
+            \draw[->, thick, >=latex] (a) -- (a1);
+            \draw[->, thick, >=latex] (a1) -- (a2);
+            \draw[->, thick, >=latex] (a2) -- (a3);
+            \draw[->, thick, >=latex] (a3) -- (a4);
+            \draw[->, thick, >=latex] (a4) -- (a5);
+            \draw[->, thick, >=latex] (a5) -- (dots2);
+            \draw[->, thick, >=latex] (dots2) -- (ab);
+            \draw[->, thick, >=latex] (ab) -- (dots3); % Conexão com o nó final
+        \end{tikzpicture}%
+    }
+    \caption{Representação da operação de multiplicação \(a \times b\).}
+\end{figure}
+
+\subsubsection{Propriedades}
+\begin{itemize}
+    \item \textbf{Comutatividade:} \(a \times b = b \times a\)
+    \item \textbf{Associatividade:} \((a \times b) \times c = a \times (b \times c)\)
+    \item \textbf{Elemento neutro:} \(a \times 1 = a\)
+    \item \textbf{Elemento nulo:} \(a \times 0 = 0\)
+\end{itemize}
+
+
+\textbf{Nota:} É importante que os alunos pratiquem a tabuada para maior agilidade. Assista ao \href{https://youtu.be/dSvQnPtKiVg?si=5Wu4eYRc6QvQlpOj}{vídeo com dicas de tabuada}.
+
+\section{Divisão}
+
+A divisão é uma das operações fundamentais da matemática, representada pelo símbolo \( \div \) ou pela barra oblíqua \( / \). A estrutura básica é dada por \( A \div B = C \), onde:
+
+\begin{itemize}
+    \item \( A \) é o dividendo;
+    \item \( B \) é o divisor, com a condição \( B \neq 0 \), pois a divisão por zero é indefinida;
+    \item \( C \) é o quociente, ou seja, o resultado da divisão de \( A \) por \( B \).
+\end{itemize}
+
+Quando \( A \) e \( B \) são números inteiros e \( B \) não divide \( A \) exatamente, o resultado pode ser expresso como um número decimal ou como uma fração irredutível.
+
+\subsection{Exemplos:}
+\begin{itemize}
+    \item \( 27 \div 9 = 3 \)
+    \item \( 20 \div 8 = 2,5 \) (ou \( \frac{5}{2} \) em forma de fração)
+\end{itemize}
+
+\subsubsection{Propriedades}
+
+\begin{itemize}
+    \item \textbf{Não comutatividade:} A divisão \textbf{não} é comutativa, ou seja, a ordem dos números importa. Por exemplo, \( A \div B \neq B \div A \) em geral, exceto quando \( A = B \) e \( B \neq 0 \).
+
+    \item \textbf{Elemento neutro:} O número \( 1 \) é o elemento neutro da divisão. Isso significa que para qualquer número \( A \neq 0 \), \( A \div 1 = A \).
+
+    \item \textbf{Divisão por si mesmo:} Para qualquer número \( A \neq 0 \), temos \( A \div A = 1 \).
+
+    \item \textbf{Divisão por zero:} A divisão por \( 0 \) é indefinida, pois não existe um número que, multiplicado por \( 0 \), resulte em um número diferente de \( 0 \).
+
+    \item \textbf{Não associatividade:} A divisão \textbf{não} é associativa, ou seja, em geral, \( (A \div B) \div C \neq A \div (B \div C) \).
+\end{itemize}
+
+No próximo tópico veremos como fazer a divisão de maneira manual por meio de um algorítmo. 
+
+\subsection{Algoritmo de divisão}
+
+O algoritmo de divisão é bastante simples. Vejamos um exemplo com a divisão \(921 \div 3\). O primeiro passo é organizar a conta, observe abaixo:
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Dividendo, divisor, quociente e resto
+        \node[font=\fontsize{18}{22}\selectfont] at (-1, 2.5) {\Huge 921};  % Dividendo (aumentado)
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1 ,2.5) {\Huge 3};    % Divisor (aumentado)
+        
+        % \node at (3, 2) {\Huge 3};  % Quociente (aumentado)
+        % \node at (4, 1) {\Huge 0};  % Resto (aumentado)
+        
+        % Dois segmentos para fazer a "caixa" do divisor
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+        
+        % Labels
+        % \node at (2, -0.5) {\Large Divisão de 921 por 3};
+        % \node at (0, -1  ) {\Large Dividendo};
+        % \node at (3, -1  ) {\Large Divisor};
+        % \node at (3, -2  ) {\Large Quociente};
+        % \node at (4, -2.5) {\Large Resto};
+        
+    \end{tikzpicture}
+\end{center}
+
+Logo depois, iremos marcar cada casa decimal do dividendo no sentido \textbf{esquerda \(->\) direita} e observar se o \textbf{número encontrado é maior do que o divisor}. Observe que o primeiro número marcado é o \(9\):
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge \textcolor{red}{9}21}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge 37};  % Quociente (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 9};  % Resto (aumentado)
+        % % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0\textcolor{red}{00}}; % 9 em vermelho
+        
+        % % colocar espaços vazios para completar
+        % % Dois segmentos para fazer a "caixa" do divisor
+        % \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        % \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        % \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        % \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+Observe que \(9\) é maior que \(3\). Como isso acontece, então precisamos achar o maior número que é possível multiplicar o \(3\) em que o resultado seja menor do que \(9\) ou igual a \(9\). No caso de ser menor que \(9\), a parte que falta, o resto, obrigatoriamente deve ser menor do que \(3\).
+
+Observe que o número que atende a esses critérios acima é o \(3\), porquê \(3.3 = 9\). Após encontrar este número, anote-o.
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge \textcolor{red}{9}21}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{blue}{3}};  % Quociente (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 9};  % Resto (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0\textcolor{red}{00}}; % 9 em vermelho
+        
+        % % colocar espaços vazios para completar
+        % % Dois segmentos para fazer a "caixa" do divisor
+        % \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        % \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        % \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        % \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+Após anotar, é necessário mutiplicar o resultado anotado pelo divisor e subtrair do número marcado. Observe que é \(3.3 = 9\):
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge \textcolor{red}{9}21}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{blue}{3}};  % Quociente (aumentado)
+        \node at ( -1.4, 1.5) {\Huge \textcolor{green}{9}};  % Resto (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0 \ \ \textcolor{red}{}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0\textcolor{red}{00}}; % 9 em vermelho
+        
+        % colocar espaços vazios para completar
+        % Dois segmentos para fazer a "caixa" do divisor
+        \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        % \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        % \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+O algorítmo se encerra quando chegarmos no último digito e repetir a mesma sequência de passos acima. Observe os outros passos da conta:
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge 9\textcolor{red}{2}1}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{blue}{3}};  % Quociente (aumentado)
+        \node at ( -1.4, 1.5) {\Huge \textcolor{green}{9}};  % Resto (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0\textcolor{red}{2} \ };
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0\textcolor{red}{00}}; % 9 em vermelho
+        
+        % colocar espaços vazios para completar
+        % Dois segmentos para fazer a "caixa" do divisor
+        \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        % \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        % \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+No passo acima houve um "problema". Diferente do \(9\), encontramos o próximo número o \(2\) e observe que ele é menor que o divisor, o \(3\). Quando isso acontecer, deixe o número marcado e selecione simultaneamente o próximo número e adicione um \(0\) no resultado. Caso esse "problema" não aconteça, o algoritmo continua normalmente como foi feito no passo anterior.
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge 9\textcolor{red}{21}}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge 3\textcolor{blue}{0}};  % Quociente (aumentado)
+        \node at ( -1.4, 1.5) {\Huge \textcolor{green}{9}};  % Resto (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0\textcolor{red}{21}};
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0\textcolor{red}{00}}; % 9 em vermelho
+        
+        % colocar espaços vazios para completar
+        % Dois segmentos para fazer a "caixa" do divisor
+        \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        % \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        % \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+Observe que o número selecionado agora é o \(21\). Como o \(21\) é maior do que o \(3\), agora os outros passos podem ser realizados. Adicionamos o \(7\) no resultado.
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge 9\textcolor{red}{21}}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge 30\textcolor{blue}{7}};  % Quociente (aumentado)
+        \node at ( -1.4, 1.5) {\Huge \textcolor{green}{9}};  % Resto (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{green}{21}}; % 9 em verde
+        
+        % \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0{00}}; % 9 em vermelho
+        
+        % colocar espaços vazios para completar
+        % Dois segmentos para fazer a "caixa" do divisor
+        \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        % \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        % \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+Após adicionar, segue com a subtração.
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-3,-3) grid (3,3);
+        
+        % Organização da conta
+        \node[font=\fontsize{18}{22}\selectfont] at ( -1  , 2.5) {\Huge 9\textcolor{red}{21}}; % 9 em vermelho
+        \node[font=\fontsize{18}{22}\selectfont] at (  1  , 2.5) {\Huge 3};    % Divisor (aumentado)
+        \draw[thick] (0, 3) -- (0, 2);   % Linhas do divisor
+        \draw[thick] (0, 2) -- (2, 2);   % Linhas do divisor
+
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge 30\textcolor{blue}{7}};  % Quociente (aumentado)
+        \node at ( -1.4, 1.5) {\Huge \textcolor{green}{9}};  % Resto (aumentado)
+        % \node at ( -1.4, 1.5) {\Huge 0};  % Resto (aumentado)
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , 0.5) {\Huge 0\textcolor{red}{21}}; % 9 em vermelho
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -0.5) {\Huge 0\textcolor{green}{21}}; % 9 em verde
+        
+        \node[font=\fontsize{18}{22}\selectfont] at ( - 1  , -1.5) {\Huge 0{00}}; % 9 em vermelho
+        
+        % colocar espaços vazios para completar
+        % Dois segmentos para fazer a "caixa" do divisor
+        \draw[thick] (-1.85, 1.5) -- (-1.65, 1.5);   % Sinal de menos
+        \draw[thick] (-1.85, 1  ) -- (-0.45, 1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+         
+        \draw[thick] (-1.85, -0.5) -- (-1.65, -0.5);   % Sinal de menos
+        \draw[thick] (-1.85, -1  ) -- (-0.45, -1  );   % Barra de menos - Para criar novaas basta subtrair 1 na altura Y
+    \end{tikzpicture}
+\end{center}
+
+Observe que não temos mais número para realizar os passos descritos acima. O algoritmo para quando todos os passos descritos são realizados no último número e o resto não seja maior do que o divisor. Como o algoritmo parou, observa se o resultado anotado e ele será a resposta da operação. Para este exemplo a resposta é igual a \(37\).
+
+\newpage

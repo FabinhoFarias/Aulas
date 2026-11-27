@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>4. Potenciação e Radiciação</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link active" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 4</div>
+        <article>
+          <h1>Potenciação e Radiciação</h1>
+          <h2 id="potenciacao">Potenciação</h2>
+          <p>
+            Na potenciação, temos a base \(a\) e o expoente \(n\), que resulta na multiplicação de
+            \(a\) por ele mesmo "\(n\)" vezes.
+          </p>
+          \[ a^n = \underbrace{a . a .a \cdots . a}_{n \text{ vezes}}. \]
+          <p>
+            Por exemplo: \(5^3\) vai gerar a multiplicação do 5 por ele mesmo 3 vezes: \(5 5 5 =
+            125\). Na seção anterior foi visto a representação da operação de multiplicação,
+            recomendo voltar e olhar novamente. abaixo está a representação da operação de
+            potenciação:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-036.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p><span class="caption">Representação da operação de potenciação de \(a^n\).</span></p>
+          <h3 id="propriedades-das-potencias">Propriedades das Potências</h3>
+          <ol>
+            <li>
+              <strong>\(a^0 = 1\):</strong> Qualquer número elevado a 0 é igual a 1. Para entender
+              melhor essa propriedade,
+              <a
+                href="https://fabinhofarias.github.io/Aulas/conteudos/MatematicaBasica/demonstracao.html"
+                >clique aqui</a
+              >. <br />
+              <em>Exemplo:</em> \(5^0 = 1\).
+            </li>
+            <li>
+              <strong>\(a^1 = a\):</strong> Qualquer número elevado a 1 é igual a ele mesmo, visto
+              que ele será repetido apenas uma vez. <br />
+              <em>Exemplo:</em> \(3^1 = 3\).
+            </li>
+            <li>
+              <strong>\(a^b a^c = a^{b+c}\):</strong> Ao multiplicar \(a\) elevado a \(b\) por \(a\)
+              elevado a \(c\), obtemos \(a\) elevado à soma dos expoentes \(b\) e \(c\). <br />
+              <em>Exemplo:</em> \(2^3 2^2 = 2^{3+2} = 2^5 = 32\).
+            </li>
+            <li>
+              <strong>\(a^{-b} = {1}{a^b}\):</strong> Um número elevado a um expoente negativo é
+              equivalente a calcular a recíproca do número elevado ao expoente positivo. <br />
+              <em>Exemplo:</em> \(2^{-3} = {1}{2^3} = {1}{8}\).
+            </li>
+            <li>
+              <strong>\((a^b)^d = a^{b d}\):</strong> Ao elevar \(a\) a \(b\) e depois elevar o
+              resultado a \(d\), o resultado será \(a\) elevado ao produto \(b d\). <br />
+              <em>Exemplo:</em> \((2^3)^2 = 2^{3 2} = 2^6 = 64\).
+            </li>
+            <li>
+              <strong>\((ab)^c = a^c b^c\):</strong> Quando o produto \(ab\) é elevado a \(c\), ele
+              é equivalente a \(a^c\) multiplicado por \(b^c\). <br />
+              <em>Exemplo:</em> \((2 3)^2 = 2^2 3^2 = 4 9 = 36\).
+            </li>
+            <li>
+              <strong>\(a^{{b}{c}} = {a^b}\):</strong> Um expoente fracionário se torna uma raiz.
+              <br />
+              <em>Exemplo:</em> \(8^{{2}{3}} = {8^2} = {64} = 4\).
+            </li>
+          </ol>
+          <h2 id="radiciacao">Radiciação</h2>
+          <p>
+            A radiciação é uma operação matemática relacionada à potenciação, envolvendo um produto
+            cujos fatores são iguais, isto é, uma “potência”. Nas potências, é dado um número
+            chamado base, que é multiplicado por si mesmo \(n\) vezes (onde \(n\) é o expoente). Na
+            radiciação, é feito o contrário: é dada a potência a fim de encontrar a base.
+          </p>
+          <p>
+            O radical é o símbolo utilizado para identificar uma radiciação. Nesse contexto, \(n\) é
+            o índice, \(x\) é o radicando, e \({x}\) é a raiz enésima.
+          </p>
+          <h3 id="definicao-da-raiz-n-esima">Definição da Raiz n-ésima</h3>
+          <p>
+            Na radiciação, o número \(L\) é obtido de acordo com o seguinte princípio: \(L\) é um
+            número que, multiplicado por si mesmo \(n\) vezes, resulta em \(x\), ou seja, \(L^n =
+            x\).
+          </p>
+          <h3 id="propriedades-dos-radicais">Propriedades dos Radicais</h3>
+          <ol>
+            <li>
+              Se \(n\) é um número natural, então \({a^n} = a\), onde \(a\) é qualquer número real.
+              <br />
+              Isso ocorre porque a raiz enésima de \(a^n\) anula o efeito da exponenciação,
+              retornando o valor original de \(a\).
+              <em>Exemplo:</em> \({2^3} = 2\).
+            </li>
+            <li>
+              Para \(n\) e \(k\) naturais e \(a > 0\), temos \({a^k} = a^{k/n}\). <br />
+              Essa propriedade conecta a operação de radiciação com a potenciação fracionária. O
+              índice da raiz \(n\) se torna o denominador do expoente. <em>Exemplo:</em> \({8^2} =
+              8^{2/3} = {64} = 4\).
+            </li>
+            <li>
+              \({a b} = {a} {b}\), para \(a, b 0\). A raiz enésima de um produto pode ser calculada
+              separadamente para cada fator, simplificando a resolução de expressões com produtos.
+              <br />
+              <em>Exemplo:</em> \({4 9} = {4} {9} = 2 3 = 6\).
+            </li>
+            <li>
+              \({{a}{b}} = {{a}}{{b}}\), para \(b 0\). Essa propriedade mostra que a raiz enésima de
+              um quociente pode ser expressa como o quociente das raízes enésimas do numerador e do
+              denominador. É útil para simplificar frações que envolvem raízes. <br />
+              <em>Exemplo:</em> \({{27}{8}} = {{27}}{{8}} = {3}{2}\).
+            </li>
+            <li>
+              \( ({a^k})^x = a^{k {x}{n}}\). Combinar radiciação com potenciação permite reescrever
+              expressões de forma mais compacta, calculando diretamente a potência final. <br />
+              <em>Exemplo:</em> \(({2^4})^3 = (2^{4/2})^3 = 2^{4/2 3} = 2^6 = 64\).
+            </li>
+            <li>
+              \({{a}} = {a}\). Essa propriedade simplifica raízes aninhadas, reduzindo-as a uma
+              única raiz com o produto dos índices. É especialmente útil para cálculos envolvendo
+              múltiplas raízes. <br />
+              <em>Exemplo:</em> \({{64}} = {64} = 2\).
+            </li>
+          </ol>
+          <h2 id="exercicios">Exercícios</h2>
+          <ol>
+            <li>
+              Racionalize os denominadores das seguintes frações:
+              <ol>
+                <li>\({5}{{3}}\)</li>
+                <li>\({1}{{12^2}}\)</li>
+                <li>\({3}{{3^2} 3}\)</li>
+                <li>\({2 + {3}}{3 - {8}}\)</li>
+                <li>\({2{3}}{{8} - {5}}\)</li>
+                <li>\({2{3^2}}{{3^2} + {7}}\)</li>
+                <li>\({{5} + 2}{{5} - 2} + {{5} - 2}{{5} + 2}\)</li>
+              </ol>
+            </li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/03-as-quatro-operacoes.html"
+              >← As quatro operações</a
+            ><a class="next" href="../chapters/05-notacao-cientifica.html">Notação Científica →</a>
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#potenciacao">Potenciação</a
+          ><a href="#propriedades-das-potencias">Propriedades das Potências</a
+          ><a href="#radiciacao">Radiciação</a
+          ><a href="#definicao-da-raiz-n-esima">Definição da Raiz n-ésima</a
+          ><a href="#propriedades-dos-radicais">Propriedades dos Radicais</a
+          ><a href="#exercicios">Exercícios</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

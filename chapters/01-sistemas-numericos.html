@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>1. Sistemas Numéricos</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link active" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 1</div>
+        <article>
+          <h1>Sistemas Numéricos</h1>
+          <h2 id="introducao-aos-sistemas-numericos">Introdução aos Sistemas Numéricos</h2>
+          <p>
+            Como os conteúdos desta apostila são voltados para a prova do ENEM, a maior parte das
+            questões que o candidato irá resolver está relacionada aos Sistemas Numéricos, com
+            ênfase no Sistema Numérico Decimal. Dada sua relevância, é essencial que o estudante
+            compreenda plenamente esse sistema antes de avançar para tópicos mais complexos. Para
+            isso, há algumas perguntas fundamentais que o leitor precisa ser capaz de responder,
+            como:
+          </p>
+          <ul>
+            <li>O que é um Número ?</li>
+            <li>O que é um Sistema Numérico ?</li>
+            <li>O que é o Sistema Numérico Decimal ?</li>
+            <li>O que é uma Classe Numérica e quais são elas ?</li>
+            <li>Existem Sistemas Numéricos Além do Sistema Numérico Decimal ?</li>
+          </ul>
+          <p>as quais servem como base para entender conceitos mais avançados.</p>
+          <h3 id="numeros">Números</h3>
+          <p>
+            Antes de definir o que é número, pense na diferença entre: "10", "dez", "Dez",
+            \(1010_{2}\) e X (algarismo romano). A diferença entre eles está na forma de
+            representação: matemática (\(10\) e \(1010_{2}\)) e na escrita ("dez", "Dez" e "X" como
+            algarismo romano). No entanto, todas essas representações são Numerais<span
+              class="footnote"
+              >(Um <strong>Numeral</strong> é um símbolo ou grupo de símbolos que representa um
+              número em um determinado estágio da evolução humana .)</span
+            >
+            que convergem para a mesma abstração<span class="footnote"
+              >(Operação intelectual em que um objeto de reflexão é isolado de fatores que comumente
+              lhe estão relacionados na realidade. Pode ser entendido também como algo que se pode
+              imaginar)</span
+            >
+            do número 10.
+          </p>
+          <p>
+            Esse tipo de "preconceito" é resultado de nossa familiarização, desde o ensino
+            fundamental, com uma base numérica específica (Base Decimal), o que não é algo ruim mas
+            apenas uma questão cultural e educacional. Dito isso, é possível definir o que é
+            <strong>Número</strong>: É uma entidade abstrata utilizada para descrever quantidade,
+            ordem ou medida. Os números são representados por símbolos conhecidos como numerais, que
+            podem variar em forma dependendo do sistema de numeração ou da base utilizada. Para este
+            capítulo, pense em <strong>Número</strong> como o que ele é: uma
+            <strong>Quantidade</strong>.
+          </p>
+          <p>Todas as representações listadas acima equivalem à mesma quantidade a seguir:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-001.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Exemplo com 10 circunferências pequenas dispostas em uma grade.
+            </figcaption>
+          </figure>
+          <h3 id="bases-e-sistemas-numericos">Bases e Sistemas Numéricos</h3>
+          <p>
+            Antes de apresentar a definição de Sistemas Numéricos é necessário saber o que é uma
+            <strong>Base Numérica</strong>: Número que é uma espécie de âncora para o sistema de
+            valores relativos à posição. Representa quantos símbolos distintos utilizaremos para
+            representar números. Isto estabelece implicitamente o valor da maior quantidade que
+            podemos manter num só dígito, antes de precisarmos passar para dois dígitos.. A base
+            numérica é também uma caracteristica, ou propriedade, comum a todos os números que podem
+            ser formados por uma base numérica. Ela define o conjunto de símbolos permitidos
+            (chamados de <em>algarismos</em>) que podem ser concatenados<span class="footnote"
+              >(Ligar(-se), juntar(-se) numa cadeia ou sequência lógica ou orgânica. Adimita que um
+              número é uma sequência lógica.)</span
+            >
+            para formar um número dessa base e o peso atribuído a cada posição em uma notação
+            posicional.
+          </p>
+          <ul>
+            <li>
+              Na base 2 (binária), os únicos símbolos são {0, 1}, muito utilizada em sistemas
+              computacionais devido à facilidade de implementação em circuitos digitais.
+            </li>
+            <li>
+              Na base 10 (decimal), são utilizados os símbolos {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}. Ao
+              atingir o valor 10, reiniciamos a contagem e adicionamos um novo dígito à esquerda.
+            </li>
+            <li>
+              Na base 16 (hexadecimal), são utilizados os símbolos {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A,
+              B, C, D, E, F}, que é amplamente empregada na programação e representação de endereços
+              de memória.
+            </li>
+          </ul>
+          <p>
+            Para melhor vizualização, abaixo está uma tabela do intervalo 0 a 17 nos 3 sistemas
+            numéricos:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <tr>
+                <td><strong>Decimal (\(10\))</strong></td>
+                <td><strong>Binário (\(2\))</strong></td>
+                <td><strong>Hexadecimal (\(16\))</strong></td>
+              </tr>
+              <tr>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>10</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>11</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>100</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>101</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>110</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>111</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>1000</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>1001</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>1010</td>
+                <td>A</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>1011</td>
+                <td>B</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>1100</td>
+                <td>C</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>1101</td>
+                <td>D</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>1110</td>
+                <td>E</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td>1111</td>
+                <td>F</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td>10000</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td>10001</td>
+                <td>11</td>
+              </tr>
+            </table>
+          </div>
+          <p>
+            <span class="caption"
+              >Tabela de representações dos números de 0 a 17 nos sistemas binário, decimal e
+              hexadecimal.</span
+            >
+          </p>
+          <p>
+            Note: uma consequência de se definir a base é que sabemos o maior número que um único
+            dígito de uma base \( N \) comporta, que é igual a \( N - 1 \). Por exemplo, na base \(
+            2 \), os dígitos permitidos são apenas \( 0 \) e \( 1 \). Um exemplo válido seria \( 1_2
+            \).
+          </p>
+          <p>
+            Note também que um número decimal (base \( 10 \)) não precisa de subscrito para informar
+            qual é a sua base, visto que ela é a "base padrão" adotada no cotidiano. Entretanto, se
+            a base do número for diferente de \( 10 \), ela precisa ser explicitamente informada.
+            Exemplos válidos são \( 10_{16} \) (hexadecimal), \( 9_{11} \) (base \( 11 \)) e \( 10_2
+            \) (binário).
+          </p>
+          <p>
+            É importante observar que algumas notações não são permitidas. Exemplos de notações
+            inválidas incluem:
+          </p>
+          <ul>
+            <li>\( 3_2 \): Não permitido, pois o dígito \( 3 \) não existe na base \( 2 \).</li>
+            <li>
+              \( 10_{1} \): Não permitido, pois a base \( 1 \) não é válida para sistemas
+              posicionais.
+            </li>
+            <li>
+              \( 7_{5} \): Não permitido, pois o dígito \( 7 \) excede o maior dígito permitido na
+              base \( 5 \).
+            </li>
+          </ul>
+          <p>
+            A definição clara da base é fundamental para garantir a consistência e a interpretação
+            correta dos números nos diferentes sistemas de numeração.
+          </p>
+          <p>
+            Definida a base, agora podemos definir os <strong>Sistemas Numéricos</strong>: São
+            sistemas de notação usados para representar quantidades abstratas denominadas números..
+            Um exemplo claro de Sistema Numérico é o que cotidianamente é usado pelas pessoas, o
+            Sistema Numérico Decimal, onde a base numérica usada é a Base 10.
+          </p>
+          <h3 id="valor-posicional">Valor Posicional</h3>
+          <p>
+            Em um sistema numérico, os números formados por ele possuem
+            <strong>Valores Posicionais</strong>, que podem ser definidos como números representados
+            por uma sequência de dígitos onde cada posição do dígito desse número tem um peso
+            associado. O peso é um número estabelecido pela posição referente ao ponto decimal de um
+            algarismo e uma potência da base estabelecida.
+          </p>
+          <p>
+            Por exemplo, no sistema decimal (base 10), o número \( 472 \) pode ser decomposto como:
+          </p>
+          \[472_{10} = 4 \cdot 10^2 + 7 \cdot 10^1 + 2 \cdot 10^0\]
+          <p>
+            Aqui, o dígito 4 está na posição mais significativa (centenas), enquanto o dígito 2 está
+            na posição menos significativa (unidades).
+          </p>
+          <p>No sistema binário (base 2), o número \( 1011_2 \) pode ser interpretado como:</p>
+          \[1011_2 = 1 \cdot 2^3 + 0 \cdot 2^2 + 1 \cdot 2^1 + 1 \cdot 2^0 = 8 + 0 + 2 + 1 = 11\]
+          <p>
+            Assim, o dígito mais à direita (1) é o <strong>dígito menos significativo</strong>, pois
+            tem o menor peso (\(2^0 = 1\)), enquanto o dígito mais à esquerda (1) é o
+            <strong>dígito mais significativo</strong>, com o maior peso (\(2^3 = 8\)).
+          </p>
+          <p>
+            Os termos <strong>dígito mais significativo</strong> e
+            <strong>dígito menos significativo</strong> são frequentemente usados para descrever:
+          </p>
+          <ul>
+            <li>
+              O <strong>dígito mais significativo (MSD - Most Significant Digit)</strong> é o dígito
+              mais à esquerda em um número, representando o maior peso dentro do sistema posicional.
+            </li>
+            <li>
+              O <strong>dígito menos significativo (LSD - Least Significant Digit)</strong> é o
+              dígito mais à direita, representando o menor peso.
+            </li>
+          </ul>
+          <p>
+            Sabendo disso, é possível abstrair a ideia para uma base B qualquer e um número N,
+            admitindo que ambos os números são finitos. Dados esses números, os valores posicionais
+            são de cada dígito são:
+          </p>
+          <ul>
+            <li>
+              \( { d_k, d_{k-1},d_{k-2}, ...} \) representa os dígitos individuais do número \( N
+              \), sendo que \( { d_k, d_{k-1},d_{k-2}, ...} {0, 1, , B-1} \).
+            </li>
+            <li>\( B \) é a base numérica.</li>
+            <li>\( k \) é o maior índice de posição, representando o dígito mais significativo.</li>
+            <li>\( B^{k-1} \) é o peso associado à posição \( k \).</li>
+          </ul>
+          <p>Para N e B, pode-se admitir que a decomposição em valores posicionais é:</p>
+          \[N_B = d_{k} \cdot B^{k-1} + d_{k - 1} \cdot B^{k-2} + d_{k - 2} \cdot B^{k-3} + d_{k -
+          3}\cdot B^{k-4} ... d_{2}\cdot B^1 + d_{1}\cdot B^0\]
+          <h2 id="sistema-numerico-decimal">Sistema Numérico Decimal</h2>
+          <p>
+            O Sistema Numérico Decimal é amplamente utilizado, empregando 10 algarismos: {0, 1, 2,
+            3, 4, 5, 6, 7, 8, 9}. Ele segue uma estrutura posicional, onde o valor de cada algarismo
+            depende de sua posição no número, que é uma potência de 10.
+          </p>
+          <h3 id="algarismos-decimais">Algarismos Decimais</h3>
+          <p>
+            Os algarismos utilizados no Sistema Decimal são os números de \(0\) a \(9\). Combinados
+            de diferentes maneiras, esses algarismos formam todos os números possíveis. O valor
+            posicional de cada algarismo é determinado pela posição que ocupa no número, como visto
+            anteriormente.
+          </p>
+          <h3 id="posicoes-e-valor-posicional">Posições e Valor Posicional</h3>
+          <p>
+            A posição de um algarismo em um número é crucial. Vamos ver como funciona com um
+            exemplo: \(2846\).
+          </p>
+          <ul>
+            <li>O algarismo 6 está na posição das unidades, representando \(6 10^0\);</li>
+            <li>O algarismo 4 está na posição das dezenas, representando \(4 10^1\);</li>
+            <li>O algarismo 8 está na posição das centenas, representando \(8 10^2\);</li>
+            <li>O algarismo 2 está na posição dos milhares, representando \(2 10^3\).</li>
+          </ul>
+          <p>O valor total do número é a soma desses valores posicionais:</p>
+          \[ 2846 = 2 \cdot 10^3 + 8 \cdot 10^2 +4 \cdot 10^1 + 6 \cdot 10^0 \]
+          <h3 id="classes-numericas">Classes Numéricas</h3>
+          <p>
+            As classes numéricas no sistema decimal agrupam as ordens de magnitude. As principais
+            classes são: a dos milhares, milhões, bilhões e assim por diante. Cada classe agrupa um
+            conjunto de ordens, e sua leitura é feita da direita para a esquerda. A tabela abaixo
+            mostra a estrutura das classes numéricas:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <tr>
+                <td>Classe dos Milhões</td>
+                <td>Classe dos Milhares</td>
+                <td>Classe das Unidades Simples</td>
+              </tr>
+              <tr>
+                <td>C. de Milhão</td>
+                <td>D. de Milhão</td>
+                <td>U. de Milhão</td>
+                <td>C. de Milhar</td>
+                <td>D. de Milhar</td>
+                <td>U. de Milhar</td>
+                <td>Centenas</td>
+                <td>Dezenas</td>
+                <td>Unidades</td>
+              </tr>
+            </table>
+          </div>
+          <p><span class="caption">Estrutura das Classes Numéricas.</span></p>
+          <p>
+            A leitura começa pelas unidades (à direita) e segue para as ordens superiores à medida
+            que se move para a esquerda. Sendo assim, um número na casa dos dos bilhões vai possuir
+            4 subdivisões iguais às outras casas mostradas acima com a adição da classe dos bilhões.
+          </p>
+          <h2 id="exercicios">Exercícios</h2>
+          <h3 id="exercicios-sobre-numeros-e-sistemas-numericos">
+            Exercícios sobre Números e Sistemas Numéricos
+          </h3>
+          <ol>
+            <li>
+              Defina o que é um número e dê exemplos de diferentes representações para o número 10.
+            </li>
+            <li>
+              Explique a diferença entre os termos "número" e "numeral", fornecendo exemplos de
+              numerais representando o número 15 em diferentes sistemas numéricos.
+            </li>
+            <li>
+              Em um sistema numérico, qual é a principal diferença entre um algarismo e um número?
+            </li>
+            <li>
+              Qual é a diferença entre as representações numéricas em sistemas de base binária e
+              decimal?
+            </li>
+            <li>
+              Descreva o que são números romanos e forneça a representação de "X" e "XIV" em base
+              10.
+            </li>
+          </ol>
+          <h3 id="exercicios-sobre-bases-e-sistemas-numericos">
+            Exercícios sobre Bases e Sistemas Numéricos
+          </h3>
+          <ol>
+            <li>
+              Qual é a base numérica do sistema binário? Quais são os únicos símbolos permitidos
+              nesse sistema?
+            </li>
+            <li>Escreva os números 10 e 15 nas bases 2 e 16.</li>
+            <li>
+              Explique o conceito de base numérica e como ela impacta a representação de números em
+              diferentes sistemas de numeração.
+            </li>
+            <li>
+              Por que o número \( 3_2 \) não é válido? Justifique com base nas regras da base 2.
+            </li>
+            <li>Converta o número \( 1010_2 \) para o sistema decimal.</li>
+          </ol>
+          <h3 id="exercicios-sobre-valor-posicional">Exercícios sobre Valor Posicional</h3>
+          <ol>
+            <li>Explique o conceito de valor posicional e dê um exemplo usando o número 548.</li>
+            <li>Decomponha o número \( 5231_{10} \) em termos de seus valores posicionais.</li>
+            <li>No sistema binário, como seria a decomposição de \( 1101_2 \)?</li>
+            <li>
+              Qual a diferença entre o dígito mais significativo (MSD) e o dígito menos
+              significativo (LSD)? Dê exemplos.
+            </li>
+            <li>Em uma base \( B \), como podemos calcular o valor posicional de um número?</li>
+          </ol>
+          <h3 id="exercicios-sobre-o-sistema-numerico-decimal">
+            Exercícios sobre o Sistema Numérico Decimal
+          </h3>
+          <ol>
+            <li>
+              Escreva o número 1234 utilizando a decomposição em valores posicionais no sistema
+              decimal.
+            </li>
+            <li>
+              Explique como a leitura de um número na casa dos milhões é feita, com base na
+              estrutura das classes numéricas.
+            </li>
+            <li>Converta o número \( 2846_{10} \) para a soma de seus valores posicionais.</li>
+            <li>
+              Quais são as ordens de magnitude e como elas estão relacionadas às classes numéricas?
+            </li>
+            <li>
+              Escreva o número 905672 como uma soma de valores posicionais, destacando as ordens de
+              magnitude.
+            </li>
+          </ol>
+          <h3 id="exercicios-sobre-classes-numericas">Exercícios sobre Classes Numéricas</h3>
+          <ol>
+            <li>
+              Quais são as classes numéricas principais do sistema decimal? Liste-as e explique sua
+              organização.
+            </li>
+            <li>
+              Como a leitura de um número na casa dos bilhões se diferencia de um número na casa das
+              unidades? Explique.
+            </li>
+            <li>
+              Complete a tabela de classes numéricas para os números abaixo: \[ \text{Número: }
+              4.597.832 \] Identifique as classes numéricas de cada algarismo.
+            </li>
+            <li>
+              Escreva o número 7.403.921 em notação científica, utilizando a estrutura de classes
+              numéricas.
+            </li>
+            <li>
+              Qual a importância de se compreender a estrutura das classes numéricas ao trabalhar
+              com números grandes?
+            </li>
+          </ol>
+          <ol class="references">
+            <li>
+              SCOTTI, H.; FERREIRA, R. <em>Sistemas de Numeração</em>. Disponível em:
+              <a href="https://www.inf.ufsc.br/~bosco.sobral/extensao/sistemas-de-numeracao.pdf"
+                >https://www.inf.ufsc.br/~bosco.sobral/extensao/sistemas-de-numeracao.pdf</a
+              >. Acesso em: 2 jan. 2025.
+            </li>
+            <li>SCOTTI, H.; FERREIRA, R. op. ct.</li>
+            <li>
+              DAVIES, Stephen.
+              <em
+                >A Cool Brisk Walk Through Discrete Mathematics: A Fast-Paced Introduction to
+                Essential Discrete Math Concepts</em
+              >. 2. ed. [S.l.]: CreateSpace Independent Publishing Platform, 2017. ISBN
+              978-1542365471.
+            </li>
+            <li>DAVIES, Stephen. op. ct.</li>
+            <li>
+              Willrich, Roberto.
+              <em
+                >Sistemas Numéricos, Operações Lógicas e Tipos de Dados Tratados pelo Computador</em
+              >. Disponível em:
+              <a
+                href="https://www.facom.ufu.br/~claudio/Cursos/Antigos/APC_Aero/Docs/sistema_numerico.pdf"
+                >https://www.facom.ufu.br/~claudio/Cursos/Antigos/APC_Aero/Docs/sistema_numerico.pdf</a
+              >. Acesso em: 2 jan. 2025.
+            </li>
+            <li>Willrich, Roberto. op. ct.</li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="next" href="../chapters/02-conjuntos.html">Conjuntos →</a>
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#introducao-aos-sistemas-numericos">Introdução aos Sistemas Numéricos</a
+          ><a href="#numeros">Números</a
+          ><a href="#bases-e-sistemas-numericos">Bases e Sistemas Numéricos</a
+          ><a href="#valor-posicional">Valor Posicional</a
+          ><a href="#sistema-numerico-decimal">Sistema Numérico Decimal</a
+          ><a href="#algarismos-decimais">Algarismos Decimais</a
+          ><a href="#posicoes-e-valor-posicional">Posições e Valor Posicional</a
+          ><a href="#classes-numericas">Classes Numéricas</a><a href="#exercicios">Exercícios</a
+          ><a href="#exercicios-sobre-numeros-e-sistemas-numericos"
+            >Exercícios sobre Números e Sistemas Numéricos</a
+          ><a href="#exercicios-sobre-bases-e-sistemas-numericos"
+            >Exercícios sobre Bases e Sistemas Numéricos</a
+          ><a href="#exercicios-sobre-valor-posicional">Exercícios sobre Valor Posicional</a
+          ><a href="#exercicios-sobre-o-sistema-numerico-decimal"
+            >Exercícios sobre o Sistema Numérico Decimal</a
+          ><a href="#exercicios-sobre-classes-numericas">Exercícios sobre Classes Numéricas</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "matematica-essencial",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"**/*.{html,css,json,md}\"",
+    "format:check": "prettier --check \"**/*.{html,css,json,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

@@ -1,0 +1,309 @@
+\chapter{Fração}
+
+Observe a circunferência abaixo e imagine um bolo:
+
+\begin{center}
+    \begin{tikzpicture}
+    
+      % Desenha o círculo
+      \draw[thick] (0,0) circle(3cm);
+
+    \end{tikzpicture}
+\end{center}
+
+Note que não há nenhuma divisão nela, apenas seu contorno em preto. Mas, vizualize abaixo:
+
+\begin{center}
+    \begin{tikzpicture}
+    
+      % Desenha o círculo
+      \draw[thick] (0,0) circle(3cm);
+    
+      % % Preenche 1/4 (ângulo de 0 a 90 graus)
+      % \fill[red!60] (0,0) -- (0:3cm) arc (0:90:3cm) -- cycle;
+    
+      % Divide em 4 partes (agora por cima do preenchimento)
+      \foreach \x in {0,90,180,270} {
+        \draw[thick] (0,0) -- (\x:3cm);
+      }
+    
+      % Legenda opcional
+      \node at (0,-3.5) {\small Representação de $\frac{1}{4}$};
+    
+    \end{tikzpicture}
+\end{center}
+
+Houve uma partição dessa circunferência em 4 partes. Pode-se imaginar o bolo sendo dividido em 4 partes. Note que há uma dessas 4 partes que está colorida, imagine que dos 4 pedaços que o bolo foi dividido foi pego por uma pessoa:
+
+\begin{center}
+    \begin{tikzpicture}
+    
+      \foreach \x in {0,90,180,270} {
+        \draw[thick] (0,0) -- (\x:3cm);
+      }
+      % Desenha o círculo
+      \draw[thick] (0,0) circle(3cm);
+    
+      % Preenche 1/4 (ângulo de 0 a 90 graus)
+      \fill[red!60] (0,0) -- (0:3cm) arc (0:90:3cm) -- cycle;
+    
+      % Divide em 4 partes (agora por cima do preenchimento)
+      \foreach \x in {0,90,180,270} {
+        \draw[thick] (0,0) -- (\x:3cm);
+      }
+    
+    \end{tikzpicture}
+\end{center}
+
+Assim, pode-se concluir que de 4 setores da circunferência, ou ainda no exemplo os 4 pedaços de bolo, um deles foi colorido. É possível ainda afirmar que \(1\) a cada \(4\) setores, ou pedaços, foram selecionados. Observe que podemos representar isso por um número e ele seria igual a \( \frac{1}{4}\).
+
+\section{O que é fração?}
+
+Conforme foi lido acima, uma fração pode ser entendida como uma representação de divisão ou de partes de um todo. Formalmente temos:
+
+\begin{center}
+\begin{tikzpicture}
+
+  % Define a fração (letra maior com \Large, \huge, etc.)
+% Letras soltas
+
+    \draw[thick] (-1, 0) -- (0, 0);   % Sinal de menos
+
+  \node[font=\fontsize{46}{48}\selectfont] at (-0.5,  0.5) {a};
+  \node[font=\fontsize{40}{48}\selectfont] at (-0.5, -0.5) {b};        
+
+  % Setas para o numerador e denominador (com tamanho ajustado via \large, \Large, etc.)
+  \draw[->, thick]  (0, 0.5) -- (2, 0.5) node[right] {\Large Numerador};
+  \draw[->, thick]  (0,-0.5) -- (2,-0.5) node[right] {\Large Denominador};
+
+  % Grade (opcional para contexto visual)
+  % \draw[step=1cm, gray, very thin] (-4,-4) grid (4,4);
+  % \draw[thick] (-4  ,-4) rectangle (4,4); % Moldura da grade
+
+\end{tikzpicture}
+\end{center}
+
+
+O numerador, que fica em cima, indica quantas partes temos em relação ao todo, enquanto o denominador, que fica embaixo, representa em quantas partes o todo foi dividido. observe que o numerador pertence aos Números Inteiros e o Denoinador pertence aos Números Naturais. Conforme foi visto anteriormente, há uma pequena restrição quanto ao denominador, observe que ele não pode ser igual a \(0\) pois essa divisão é indeterminada.
+
+Uma interpretação interessante é que o numerador representa as partes que possuímos de um todo, enquanto o denominador representa em quantas partes esse todo foi dividido.
+
+\section{Leitura da fração}
+
+O que nomeia a fração é o seu denominador. Pronunciamos o numerador em sua forma cardinal e alteramos a pronúncia do denominador para sua forma fracionária.
+
+A partir dos denominadores maiores que 10, adicionamos a palavra ``avos'' ao nome do número cardinal do denominador.
+
+Quando o denominador é 100, o nome será o numerador seguido da palavra ``centésimo''; e quando o denominador é 1000, da palavra ``milésimo''.
+
+\section{Tipos de Frações}
+
+\begin{itemize}
+    \item \textbf{Fração Própria:} A fração própria é aquela em que o numerador é menor que o denominador.
+    \begin{itemize}
+        \item Exemplos: \(\frac{1}{2}\), \(\frac{3}{4}\), \(\frac{12}{100}\)
+    \end{itemize}
+
+    \item \textbf{Fração Imprópria:} A fração imprópria ocorre quando o numerador é maior que o denominador.
+    \begin{itemize}
+        \item Exemplos: \(\frac{9}{8}\), \(\frac{7}{2}\), \(\frac{25}{12}\)
+    \end{itemize}
+
+    \item \textbf{Fração Aparente:} Uma fração é aparente quando ela representa um número inteiro, ou seja, quando o numerador é divisível pelo denominador.
+    \begin{itemize}
+        \item Exemplos: \(\frac{2}{2} = 1\), \(\frac{8}{4} = 2\), \(\frac{9}{3} = 3\)
+    \end{itemize}
+
+    \item \textbf{Fração Equivalente:} As frações são equivalentes quando representam a mesma parte em relação ao todo, ou seja, a mesma quantidade.
+    \begin{itemize}
+        \item Exemplo: Note que, nesse exemplo, as frações representam sempre a metade, então mesmo que sejam frações diferentes, elas representam a mesma parte do todo.
+        \item \(\frac{1}{2} = \frac{2}{4} = \frac{3}{6} = \frac{4}{8} = \frac{5}{10} = \frac{6}{12} \text{ } ...\)
+    \end{itemize}
+
+    \item \textbf{Fração Irredutível:} Como podemos representar a mesma quantidade de formas diferentes, por meio de frações equivalentes, a fração irredutível é a representação mais simples possível de uma quantidade, encontrada quando não existe nenhum número que divide o numerador e o denominador da fração simultaneamente. Formalmente quando o \(MDC(a,b) = 1\).
+    \begin{itemize}
+        \item Exemplo: Perceba que não existe nenhum número diferente de 1 que divida 4 e 5 simultaneamente, então \(\frac{4}{5}\) é uma fração irredutível.
+    \end{itemize}
+
+    \item \textbf{Fração Mista:} Fração mista, ou número misto, é uma forma de representar números que possuem uma parte inteira e uma parte fracionária.
+    \begin{itemize}
+        \item Exemplo: \(2\frac{4}{5}\) é uma fração mista.
+    \end{itemize}
+    Atenção quanto a este tipo de fração, a mista, porque para converter ela para apenas em \(\frac{a}{b}\) é necessário multiplicar a parte inteira pelo denominador e somar ao numerador. Esta operação será o novo numerador e o denominador permanece o mesmo: 
+    \[2\frac{4}{5} = \frac{2.5 + 4}{5} = \frac{14}{5}\] 
+    
+\end{itemize}
+
+\section{Operações com frações}
+
+Imagine que você ganhou dois pedaços de bolo de tamanhos diferentes mas com os bolos sendo iguais. Um pedaço é igual a \(\frac{1}{3}\) do primeiro bolo e o segundo pedaço é equivalente a \( \frac{1}{2}\). 
+
+
+
+\begin{center}
+\begin{tikzpicture}
+
+  % Grade comum
+
+  % =========================
+  % Circunferência representando 1/3
+  % =========================
+  \begin{scope}[shift={(-3.5,0)}]  % Move para a esquerda
+    % Preenche 1/3 (ângulo de 0 a 120 graus)
+    \fill[blue!50] (0,0) -- (0:2cm) arc (0:120:2cm) -- cycle;
+
+    % Redesenha contorno por cima do preenchimento
+    \draw[thick] (0,0) circle(2cm);
+    \foreach \x in {0,120,240} {
+      \draw[thick] (0,0) -- (\x:2cm);
+    }
+    
+  \end{scope}
+
+  % =========================
+  % Circunferência representando 1/2
+  % =========================
+  \begin{scope}[shift={(3.5,0)}]  % Move para a direita
+    % Preenche 1/2 (ângulo de 0 a 180 graus)
+    \fill[green!50] (0,0) -- (0:2cm) arc (0:180:2cm) -- cycle;
+
+    % Redesenha contorno por cima do preenchimento
+    \draw[thick] (0,0) circle(2cm);
+    \foreach \x in {0,180} {
+      \draw[thick] (0,0) -- (\x:2cm);
+    }
+
+  \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+Agora vem a pergunta: Qual a quantidade total de bolo você ganhou? Observe o cálculo:
+
+\[ \frac{1}{2} + \frac{1}{3} = \frac{1 + 1}{2 + 3} = \frac{2}{5}\]
+
+Graficamente seria:
+
+\begin{center}
+\begin{tikzpicture}
+
+
+  % Circunferência representando 2/5
+  % --------------------------------
+  % Preenche 2/5 (ângulo de 0 a 144 graus, pois 2/5 * 360 = 144)
+  \fill[orange!60] (0,0) -- (0:2.5cm) arc (0:144:2.5cm) -- cycle;
+
+  % Redesenha contorno e divisões por cima
+  \draw[thick] (0,0) circle(2.5cm);
+  \foreach \x in {0,72,144,216,288} {
+    \draw[thick] (0,0) -- (\x:2.5cm);
+  }
+
+\end{tikzpicture}
+\end{center}
+
+Observe na figura que antes você tinha uma metade do bolo e depois você passou a ter menos que a metade. O que há de errado ? 
+
+
+A resposta é que estamos somando fatias partidas em formas diferentes. A primeira é dividida em \(2\) partes e a segunda em \(3\). Sabendo disso, é necessário que haja um jeito de encontrar uma forma que eu possa partir os dois pedaços em partes iguais. Sugestão: que tal igualar os denominadores ? Assim temos:
+
+\[ \frac{1}{2} \cdot \frac{3}{3} + \frac{1}{3} \cdot \frac{2}{2} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}\]
+
+Lembre que \(\frac{3}{3}\) e \(\frac{2}{2}\) são iguais a \(1\) e para qualquer \(k\), \(k \cdot 1 = k\). Graficamente:
+
+\begin{center}
+\begin{tikzpicture}
+
+  % Circunferência representando 5/6
+  % --------------------------------
+  % Preenche 5/6 (5/6 * 360 = 300 graus)
+  \fill[purple!60] (0,0) -- (0:2.5cm) arc (0:300:2.5cm) -- cycle;
+
+  % Redesenha contorno e divisões por cima
+  \draw[thick] (0,0) circle(2.5cm);
+  \foreach \x in {0,60,120,180,240,300} {
+    \draw[thick] (0,0) -- (\x:2.5cm);
+  }
+
+\end{tikzpicture}
+\end{center}
+
+Ou seja: caminho para somar frações é igualar os denominadores. Veja as regras precisamente abaixo:
+
+\begin{itemize}
+    \item \textbf{Adição e subtração de frações:} Para somar ou subtrair duas frações, é necessário que os denominadores sejam iguais. Esse processo permite combinar as frações de forma direta. Caso os denominadores não sejam iguais, usa-se a fórmula abaixo para igualar os denominadores:
+    \begin{itemize}
+        \item \( \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \)
+        \item \( \frac{a}{b} - \frac{c}{d} = \frac{ad - bc}{bd} \)
+    \end{itemize}
+
+    \item \textbf{Multiplicação de frações:} Para multiplicar duas frações, multiplicamos numerador por numerador e denominador por denominador. Essa operação resulta em uma fração que representa a multiplicação das partes correspondentes.
+    \begin{itemize}
+        \item \( \frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd} \)
+    \end{itemize}
+
+    \item \textbf{Divisão de frações:} Para calcular a divisão entre duas frações, conservamos a primeira fração e multiplicamos pelo inverso da segunda fração. Isso é equivalente a multiplicar a primeira fração pelo resultado da inversão da segunda fração.
+    \begin{itemize}
+        \item \( \frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c} = \frac{ad}{bc} \)
+    \end{itemize}
+\end{itemize}
+
+\section{Exercícios Frações}
+
+\begin{enumerate}[label=\arabic*$^{\circ}$)]
+    \item Resolva simplificando ao máximo:
+        \begin{enumerate}[label=\alph*)]
+            \item $\dfrac{1}{7} + \dfrac{3}{7}$
+            \item $\dfrac{4}{5} - \dfrac{3}{5}$
+            \item $\dfrac{4}{11} + \dfrac{1}{11}$
+            \item $\dfrac{6}{8} - \dfrac{3}{8}$
+            \item $\dfrac{1}{4} + \dfrac{3}{7}$
+            \item $\dfrac{2}{3} - \dfrac{7}{8}$
+            \item $\dfrac{4}{7} + \dfrac{1}{2}$
+            \item $\dfrac{6}{5} - \dfrac{5}{9}$
+            \item $\dfrac{3}{9} - \dfrac{3}{4}$
+            \item $\dfrac{1}{11} + \dfrac{2}{9}$
+            \item $\dfrac{8}{13} - \dfrac{5}{2}$
+            \item $\dfrac{9}{4} + \dfrac{9}{11}$
+            \item $\dfrac{7}{2} - \dfrac{4}{10}$
+            \item $\dfrac{6}{7} - \dfrac{8}{3}$
+            \item $\dfrac{13}{14} + \dfrac{16}{21}$
+            \item $\dfrac{12}{15} + \dfrac{17}{20}$
+            \item $\dfrac{11}{13} - \dfrac{13}{11}$
+            \item $\dfrac{19}{15} + \dfrac{10}{23}$
+            \item $\dfrac{27}{20} - \dfrac{19}{26}$
+            \item $\dfrac{29}{31} + \dfrac{25}{33}$
+            \item $\dfrac{37}{29} - \dfrac{27}{36}$
+            \item $\dfrac{33}{41} + \dfrac{36}{30}$
+        \end{enumerate}
+    \item Resolva simplificando ao máximo:
+        \begin{enumerate}[label=\alph*)]
+            \item $\dfrac{1}{4} \cdot \dfrac{2}{3}$
+            \item $\dfrac{7}{5} \div \dfrac{3}{8}$
+            \item $\dfrac{3}{9} \div \dfrac{9}{2}$
+            \item $\dfrac{6}{7} \cdot \dfrac{10}{9}$
+            \item $\dfrac{8}{5} \div \dfrac{9}{4}$
+            \item $\dfrac{8}{13} \div \dfrac{4}{7}$
+            \item $\dfrac{2}{9} \cdot \dfrac{5}{11}$
+            \item $\dfrac{5}{2} \cdot \dfrac{3}{4}$
+            \item $\dfrac{8}{13} \div \dfrac{9}{13}$
+            \item $\dfrac{6}{11} \cdot \dfrac{8}{15}$
+            \item $\dfrac{11}{14} \div \dfrac{12}{13}$
+            \item $\dfrac{17}{15} \div \dfrac{18}{13}$
+            \item $\dfrac{13}{19} \cdot \dfrac{15}{12}$
+            \item $\dfrac{21}{17} \div \dfrac{20}{19}$
+            \item $\dfrac{18}{15} \cdot \dfrac{23}{14}$
+            \item $\dfrac{25}{31} \cdot \dfrac{29}{43}$
+            \item $\dfrac{26}{29} \div \dfrac{43}{24}$
+            \item $\dfrac{23}{37} \div \dfrac{31}{30}$
+        \end{enumerate}
+    \item 104 alunos de um curso são destros. Se o \(\frac{1}{9}\) dos alunos são canhotos, quantos estudantes tem o curso?
+    
+    \item Se \(\frac{5}{6}\) de um número são 350, calcule \(\frac{4}{7}\) desse número.
+    
+\end{enumerate}
+
+\begin{thebibliography}{99}
+    \bibitem{Fracao}
+    OLIVEIRA, Raul Rodrigues de. \emph{Fração}. Brasil Escola. Disponível em: \url{https://brasilescola.uol.com.br/matematica/fracao.htm}. Acesso em: 2 fev. 2024.
+\end{thebibliography}

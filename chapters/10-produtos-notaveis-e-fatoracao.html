@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>10. Produtos Notáveis e Fatoração</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link active" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 10</div>
+        <article>
+          <h1>Produtos Notáveis e Fatoração</h1>
+          <h2 id="voltando-a-multiplicacao">Voltando à Multiplicação</h2>
+          <p>
+            Em uma multiplicação, o multiplicador e o multiplicando são chamados
+            <strong>fatores</strong> e o resultado é chamado de <strong>produto</strong>, como pode
+            ser visto nos exemplos abaixo:
+          </p>
+          <p>
+            \[ \underbrace{ 5 \cdot 10}_{\text{ Fatores}} = \underbrace{50}_{\text{ Produto}} \] \[
+            \underbrace{ a \cdot b}_{\text{ Fatores}} = \underbrace{\Large c}_{\text{ Produto}} \]
+          </p>
+          <p>
+            Note que é possível listar infinitas multiplicações como as do exemplo acima mas algumas
+            delas podem ser resolvidas da mesma forma. Abaixo estão elas e seus produtos, os
+            <strong>Produtos Notáveis</strong> e seus respectivos fatores, onde iremos realizar o
+            processo de <strong>Fatoração</strong>.
+          </p>
+          <h2 id="fatoracao">Fatoração</h2>
+          <h2 id="introducao-a-fatoracao">Introdução à Fatoração</h2>
+          <p>
+            A fatoração, na álgebra, é o processo de decompor uma expressão algébrica (um número, um
+            polinômio, etc.) em um produto de outras expressões menores ou mais simples, chamadas
+            fatores. O objetivo principal da fatoração é simplificar expressões, resolver equações,
+            e facilitar a análise de funções. É a operação inversa da multiplicação de polinômios.
+          </p>
+          <p>
+            Assim como um número inteiro pode ser fatorado em seus fatores primos (por exemplo, \(12
+            = 2 \times 2 \times 3\)), uma expressão algébrica pode ser fatorada em um produto de
+            polinômios de grau menor ou em monômios.
+          </p>
+          <h2 id="casos-fundamentais-de-fatoracao">Casos Fundamentais de Fatoração</h2>
+          <p>
+            Existem diversos métodos e casos importantes de fatoração que são frequentemente
+            utilizados:
+          </p>
+          <h3 id="fator-comum-em-evidencia">Fator Comum em Evidência</h3>
+          <p>
+            Este é um dos métodos mais básicos. Consiste em identificar um fator comum a todos os
+            termos da expressão e colocá-lo em evidência, multiplicando o restante dos termos dentro
+            de um parêntese. Observe o exemplo:
+          </p>
+          \[ ax + ay \]
+          <p>
+            Note que o \(a\) é comum a \(ax\) e \(ay\), então é necessário colocar em evidência:
+          </p>
+          \[ ax + ay = a(x + y) \]
+          <h3 id="agrupamento">Agrupamento</h3>
+          <p>
+            O agrupamento é utilizado quando não há um fator comum a todos os termos, mas podemos
+            agrupar termos que possuem fatores comuns entre si. Após o agrupamento e a colocação do
+            fator comum em evidência em cada grupo, espera-se que surja um novo fator comum entre os
+            grupos. Observe o exemplo:
+          </p>
+          \[ ax + ay + bx + by\]
+          <p>Note que o \(a\) é comum a \(ax\) e \(ay\):</p>
+          \[ ax + ay + bx + by = a(x + y) + bx + by\]
+          <p>Note que o \(b\) é comum a \(bx\) e \(by\):</p>
+          \[ ax + ay + bx + by = a(x + y) + b(x + y)\]
+          <p>Note agora que o \((x + y)\) é comum a \(a(x + y)\) e \(b(x + y)\):</p>
+          \[ ax + ay + bx + by = a(x + y) + b(x + y) = (a + b)(x + y) \]
+          <h3 id="dicas-e-estrategias-para-fatorar">Dicas e Estratégias para Fatorar</h3>
+          <ol>
+            <li><strong>Sempre procure por um fator comum inicial.</strong></li>
+            <li>
+              <strong
+                >Identifique se a expressão se encaixa em algum dos casos de produtos notáveis
+                (diferença de quadrados, trinômio quadrado perfeito, etc.).</strong
+              >
+            </li>
+            <li>
+              <strong>Se a expressão tiver quatro termos, tente fatorar por agrupamento.</strong>
+            </li>
+            <li>
+              <strong
+                >Para trinômios do segundo grau, procure as raízes ou use os métodos
+                específicos.</strong
+              >
+            </li>
+            <li>
+              <strong
+                >Em casos mais complexos, pode ser necessário combinar diferentes métodos de
+                fatoração.</strong
+              >
+            </li>
+            <li>
+              <strong
+                >Verifique sua fatoração multiplicando os fatores obtidos para garantir que o
+                resultado seja a expressão original.</strong
+              >
+            </li>
+          </ol>
+          <h2 id="produtos-notaveis">Produtos Notáveis</h2>
+          <h3 id="quadrado-da-soma">Quadrado da Soma</h3>
+          <p>Os produtos conhecidos como quadrados da soma são do tipo:</p>
+          \[ (a + b)^2 \]
+          <p>
+            Onde a expansão desse produto notável sempre será \[ (a + b)^2 = (a + b)(a + b) = a^2 +
+            2ab + b^2 \]
+          </p>
+          <p>Observe o quadrado abaixo representando geometricamente tal produto:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-055.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <h3 id="quadrado-da-diferenca">Quadrado da Diferença</h3>
+          <p>Os produtos conhecidos como quadrado da diferença são do tipo:</p>
+          \[ (a - b)^2 \]
+          <p>
+            Onde a expansão desse produto notável sempre será \[ (a - b)^2 = (a - b)(a - b) = a^2 -
+            2ab + b^2 \]
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-056.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <h3 id="produto-da-soma-pela-diferenca">Produto da Soma pela Diferença</h3>
+          <p>
+            O produto da soma pela diferença envolve um fator com soma e outro com subtração: \[ (a
+            + b)(a - b) \]
+          </p>
+          <p>Sua solução sempre será: \[ (a + b)(a - b) = a^2 - b^2 \]</p>
+          <h3 id="cubo-da-soma-e-cubo-da-diferenca">Cubo da Soma e Cubo da Diferença</h3>
+          <p>Os produtos conhecidos como cubo da soma e cubo da diferença são representados por:</p>
+          \[ (a \pm b)^3 \]
+          <p>
+            Observe que com a propriedade distributiva, é possível também achar a fórmula fatorada.
+            Primeiramente com \( (a + b)^3\):
+          </p>
+          \[ (a + b)^3 = (a + b)(a + b)(a + b) = (a + b)(a^2 +2ab + b^2) = a^3 + 3a^2b + 3ab^2 + b^3
+          \]
+          <p>Para o cubo da diferença, o que muda é apenas o sinal:</p>
+          \[ (a - b)^3 = (a - b)(a - b)(a - b) = (a - b)(a^2 -2ab + b^2) = a^3 - 3a^2b + 3ab^2 - b^3
+          \]
+          <h2 id="exercicios-produtos-notaveis-e-fatoracao">
+            Exercícios Produtos Notáveis e Fatoração
+          </h2>
+          <ol>
+            <li>
+              Calcule usando produtos notáveis:
+              <ol>
+                <li>\(53.47\) ;</li>
+                <li>\(105.95\) ;</li>
+                <li>\( 1023^2 \);</li>
+                <li>\( 999^2 \) ;</li>
+                <li>\( 2025^2 \);</li>
+                <li>\( 2025^2 - 2024^2\);</li>
+                <li>\( {68^2 - 32^2} \);</li>
+                <li>\( {55^2 - 45^2} \);</li>
+                <li>\( {101^2 - 99^2} \);</li>
+                <li>\( {37^2 - 13^2} \);</li>
+                <li>\( x^2 + 12x + 36 = 81 \);</li>
+                <li>\( (x - 8)^2 = 100 \);</li>
+                <li>\( y^2 - 10y + 25 = 49 \);</li>
+                <li>\( (2y + 1)^2 = 9 \);</li>
+              </ol>
+            </li>
+            <li>
+              Desenvolva:
+              <ol>
+                <li>\( x^4 - 625 \)</li>
+                <li>\( x^8 - 128 \)</li>
+                <li>\( x^6 - 64 \)</li>
+                <li>\( (x + 3)^3 \)</li>
+                <li>\( 16x^2 - 40xy + 25y^2 \)</li>
+                <li>\( y^3 + 27 \)</li>
+                <li>\( (y + {1}{2})^2\)</li>
+              </ol>
+            </li>
+            <li>
+              Fatore:
+              <ol>
+                <li>\( {x^2+2x+1}{x+1} \)</li>
+                <li>\( {x^2-2x+1}{x-1} \)</li>
+                <li>\( {x^2+4x+4}{x^2-4} \)</li>
+                <li>\( {4x^2+20x+25}{4x^2-25}\)</li>
+                <li>\( {25x^2-30x+9}{25x^2-9}\)</li>
+              </ol>
+            </li>
+            <li>Dado que \( a+b = 10 { e } a b = 21 \), quanto é \( a^2 + b^2\) ?</li>
+            <li>Qual o valor de: \[ ( \sqrt{2} + \sqrt{3})^2 + \frac{1}{5 + 2\sqrt{6}}\]</li>
+            <li>Desenvolva a seguinte expressão: \[ (a + b + c)^3 \]</li>
+            <li>
+              Simplifique a expressão: \[ \frac{(x + y)^2 - (x - y)^2}{(x + y)^2 + (x - y)^2} \]
+            </li>
+            <li>Desenvolva e simplifique: \[ (\sqrt{a} + \sqrt{b} + \sqrt{c})^2 \]</li>
+            <li>
+              (Cefet/MG - 2017) Se \(x\) e \(y\) são dois números reais positivos, então a expressão
+              \[ M = \left( x \sqrt{\frac{y}{x}} + y \sqrt{\frac{x}{y}} \right)^2 \] é equivalente
+              a:
+              <ol>
+                <li>\( {xy} \)</li>
+                <li>\( 2xy \)</li>
+                <li>\( 4xy \)</li>
+                <li>\( 2{xy} \)</li>
+              </ol>
+            </li>
+            <li>
+              (EPCAR - 2016) O valor da expressão \[ \left( \frac{x^{-2} - y^{-2}}{x^{-1} + y^{-1}}
+              \right) \cdot \left( \frac{x^2y + xy^2}{x^2 - y^2} \right) \] em que \( x, y {R}^* \),
+              \( x y \) e \( x -y \), é:
+              <ol>
+                <li>\(-1\)</li>
+                <li>\(-2\)</li>
+                <li>\( 1\)</li>
+                <li>\( 2\)</li>
+              </ol>
+            </li>
+            <li>
+              (IME - 2021) Considere que \( a 0 \), \( b 0 \) e \( (a + b) 0 \). Sabendo-se que \[
+              \frac{a}{b} + \frac{b}{a} = 3 \] determine o valor de \[ \frac{a^2 + b^2}{(a + b)^2}
+              \]
+              <ol>
+                <li>\( 0,1 \)</li>
+                <li>\( 0,3 \)</li>
+                <li>\( 0,6 \)</li>
+                <li>\( 0,8 \)</li>
+                <li>\( 1,0 \)</li>
+              </ol>
+            </li>
+          </ol>
+          <ol class="references">
+            <li>
+              <em>Produtos Notáveis e Fatorações</em>. Disponível em:
+              {https://www.ime.usp.br/~dpdias/2019/LivroNot/Cap
+            </li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/09-expressoes-numericas.html"
+              >← Expressões Numéricas</a
+            ><a class="next" href="../chapters/11-sistemas-lineares.html">Sistemas Lineares →</a>
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#voltando-a-multiplicacao">Voltando à Multiplicação</a
+          ><a href="#fatoracao">Fatoração</a
+          ><a href="#introducao-a-fatoracao">Introdução à Fatoração</a
+          ><a href="#casos-fundamentais-de-fatoracao">Casos Fundamentais de Fatoração</a
+          ><a href="#fator-comum-em-evidencia">Fator Comum em Evidência</a
+          ><a href="#agrupamento">Agrupamento</a
+          ><a href="#dicas-e-estrategias-para-fatorar">Dicas e Estratégias para Fatorar</a
+          ><a href="#produtos-notaveis">Produtos Notáveis</a
+          ><a href="#quadrado-da-soma">Quadrado da Soma</a
+          ><a href="#quadrado-da-diferenca">Quadrado da Diferença</a
+          ><a href="#produto-da-soma-pela-diferenca">Produto da Soma pela Diferença</a
+          ><a href="#cubo-da-soma-e-cubo-da-diferenca">Cubo da Soma e Cubo da Diferença</a
+          ><a href="#exercicios-produtos-notaveis-e-fatoracao"
+            >Exercícios Produtos Notáveis e Fatoração</a
+          >
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

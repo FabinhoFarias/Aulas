@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>6. Múltiplos e Divisores</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link active" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 6</div>
+        <article>
+          <h1>Múltiplos e Divisores</h1>
+          <p>
+            Os múltiplos de um número são obtidos multiplicando esse número por todos os inteiros.
+            Sejam \(a\) e \(b\) dois números inteiros conhecidos, \(a\) é múltiplo de \(b\) se
+            existir um número inteiro \(k\) tal que \(a = b k\). O conjunto dos múltiplos de \(a\) é
+            obtido multiplicando \(a\) por todos os números inteiros.
+          </p>
+          <p>
+            <strong>Exemplo:</strong> Múltiplos de 2 são \(M(2) = {2, 4, 6, 8, 10, 12, 14, 16, 18,
+            20, 22, 24, ...}\). No exemplo de 2, pode-se pensar em todos os números pares.
+          </p>
+          <h2 id="divisores-de-um-numero">Divisores de um Número</h2>
+          <p>
+            Dois números inteiros, \(a\) e \(b\), estão relacionados como divisor e múltiplo se
+            \(b\) for múltiplo de \(a\). Os divisores de um número são os números pelos quais ele é
+            divisível sem deixar resto. Para listar os divisores de um número, buscamos os números
+            que o dividem.
+          </p>
+          <p>Exemplo: Divisores de 20 são \(D(20) = {1, 2, 4, 5, 10, 20}\).</p>
+          <h3 id="propriedades-dos-multiplos-e-divisores">
+            Propriedades dos Múltiplos e Divisores
+          </h3>
+          <p>
+            <strong>Propriedade 1:</strong> A diferença entre o dividendo e o resto \((N – r)\) é
+            múltiplo do divisor, ou o número \(d\) é divisor de \((N – r)\).
+          </p>
+          <p>
+            <strong>Propriedade 2:</strong> \((N – r + d)\) é um múltiplo de \(d\), ou seja, o
+            número \(d\) é divisor de \((N – r + d)\).
+          </p>
+          <p>
+            Exemplo: Ao dividir 525 por 8, temos \(N = 525\), \(d = 8\), \(q = 65\), e \(r = 5\). As
+            propriedades são satisfeitas: \(528 = 8 66\).
+          </p>
+          <h3 id="numeros-primos">Números Primos</h3>
+          <p>
+            Números primos têm apenas dois divisores: 1 e o próprio número. Para verificar se um
+            número é primo, fazemos a lista de seus divisores. Se houver mais que 2 divisores, o
+            número não é primo.
+          </p>
+          <p>
+            <strong>Exemplo:</strong> Números primos entre 2 e 20 são \({2, 3, 5, 7, 11, 13, 17,
+            19}\).
+          </p>
+          <h2 id="criterios-de-divisibilidade">Critérios de Divisibilidade</h2>
+          <p>
+            Os critérios de divisibilidade são regras que nos ajudam a determinar se um número é
+            divisível por outro sem a necessidade de realizar a divisão. Essas regras são úteis em
+            várias áreas da matemática, especialmente na aritmética básica e na teoria dos números.
+            Vamos explorar alguns dos critérios mais comuns:
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-2">Critério da Divisibilidade por 2</h3>
+          <p>
+            Um número é divisível por 2 se o algarismo das unidades for par. Exemplos: 4, 18, 502.
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-3">Critério da Divisibilidade por 3</h3>
+          <p>
+            Um número é divisível por 3 se a soma de seus algarismos for divisível por 3. Exemplos:
+            9 (porque \(9 3 = 3\)), 123 (porque \(1 + 2 + 3 = 6\) e \(6 3 = 2\)).
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-4">Critério da Divisibilidade por 4</h3>
+          <p>
+            Um número é divisível por 4 se os dois últimos algarismos formarem um número divisível
+            por 4. Exemplos: 108 (porque \(08 4 = 2\)), 2.516 (porque \(16 4 = 4\)).
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-5">Critério da Divisibilidade por 5</h3>
+          <p>
+            Um número é divisível por 5 se o algarismo das unidades for 0 ou 5. Exemplos: 70, 315.
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-6">Critério da Divisibilidade por 6</h3>
+          <p>
+            Um número é divisível por 6 se for divisível por 2 e por 3 simultaneamente. Exemplo: 48
+            (porque é divisível por 2 e a soma dos seus algarismos é \(4 + 8 = 12\) que é divisível
+            por 3).
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-9">Critério da Divisibilidade por 9</h3>
+          <p>
+            Um número é divisível por 9 se a soma de seus algarismos for divisível por 9. Exemplo:
+            243 (porque \(2 + 4 + 3 = 9\) que é divisível por 9).
+          </p>
+          <h3 id="criterio-da-divisibilidade-por-10">Critério da Divisibilidade por 10</h3>
+          <p>Um número é divisível por 10 se o algarismo das unidades for 0. Exemplos: 20, 450.</p>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/05-notacao-cientifica.html"
+              >← Notação Científica</a
+            ><a class="next" href="../chapters/07-mmc-e-mdc.html">MMC e MDC →</a>
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#divisores-de-um-numero">Divisores de um Número</a
+          ><a href="#propriedades-dos-multiplos-e-divisores"
+            >Propriedades dos Múltiplos e Divisores</a
+          ><a href="#numeros-primos">Números Primos</a
+          ><a href="#criterios-de-divisibilidade">Critérios de Divisibilidade</a
+          ><a href="#criterio-da-divisibilidade-por-2">Critério da Divisibilidade por 2</a
+          ><a href="#criterio-da-divisibilidade-por-3">Critério da Divisibilidade por 3</a
+          ><a href="#criterio-da-divisibilidade-por-4">Critério da Divisibilidade por 4</a
+          ><a href="#criterio-da-divisibilidade-por-5">Critério da Divisibilidade por 5</a
+          ><a href="#criterio-da-divisibilidade-por-6">Critério da Divisibilidade por 6</a
+          ><a href="#criterio-da-divisibilidade-por-9">Critério da Divisibilidade por 9</a
+          ><a href="#criterio-da-divisibilidade-por-10">Critério da Divisibilidade por 10</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

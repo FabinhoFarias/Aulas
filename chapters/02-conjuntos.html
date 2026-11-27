@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>2. Conjuntos</title>
+    <link rel="stylesheet" href="../book.css" />
+    <link rel="icon" href="../img/logo.ico" type="image/x-icon" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: true,
+        },
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <header class="book-top"><a href="../index.html">← Sumário do livro</a></header>
+    <div class="book-layout">
+      <aside class="book-sidebar">
+        <a class="brand" href="../index.html">Matemática Essencial: Fundamentos e Aplicações</a>
+        <nav aria-label="Capítulos">
+          <a class="chapter-link" href="../chapters/01-sistemas-numericos.html"
+            >1. Sistemas Numéricos</a
+          ><a class="chapter-link active" href="../chapters/02-conjuntos.html">2. Conjuntos</a
+          ><a class="chapter-link" href="../chapters/03-as-quatro-operacoes.html"
+            >3. As quatro operações</a
+          ><a class="chapter-link" href="../chapters/04-potenciacao-e-radiciacao.html"
+            >4. Potenciação e Radiciação</a
+          ><a class="chapter-link" href="../chapters/05-notacao-cientifica.html"
+            >5. Notação Científica</a
+          ><a class="chapter-link" href="../chapters/06-multiplos-e-divisores.html"
+            >6. Múltiplos e Divisores</a
+          ><a class="chapter-link" href="../chapters/07-mmc-e-mdc.html">7. MMC e MDC</a
+          ><a class="chapter-link" href="../chapters/08-fracao.html">8. Fração</a
+          ><a class="chapter-link" href="../chapters/09-expressoes-numericas.html"
+            >9. Expressões Numéricas</a
+          ><a class="chapter-link" href="../chapters/10-produtos-notaveis-e-fatoracao.html"
+            >10. Produtos Notáveis e Fatoração</a
+          ><a class="chapter-link" href="../chapters/11-sistemas-lineares.html"
+            >11. Sistemas Lineares</a
+          ><a class="chapter-link" href="../chapters/12-sistemas-lineares.html"
+            >12. Sistemas Lineares</a
+          >
+        </nav>
+      </aside>
+      <main class="book-content">
+        <div class="breadcrumbs"><a href="../index.html">Início</a> / Capítulo 2</div>
+        <article>
+          <h1>Conjuntos</h1>
+          <h2 id="introducao-aos-conjuntos">Introdução aos Conjuntos</h2>
+          <p>
+            Toda a Matemática atual é formulada na linguagem de conjuntos. Portanto, a noção de
+            conjunto é a mais fundamental: a partir dela, todos os conceitos matemáticos podem ser
+            expressos. Ela é também a mais simples das idéias matemáticas. A linguagem dos conjuntos
+            fornece à matemática a precisão necessária para sustentar a generalidade de seus
+            conceitos e fundamentos. Nesta seção, meu objetivo é familiarizá-lo com essa linguagem,
+            proporcionando uma base sólida para estudos mais aprofundados. Para estudos mais
+            detalhados, consulte as referências indicadas.
+          </p>
+          <p>
+            Aqui, quero que você entenda formalmente <strong>Conjuntos</strong> como uma coleção de
+            objetos<span class="footnote"
+              >(Tudo que é definido ou postulado em uma teoria matemática (p.ex., ponto, reta,
+              equação etc.).)</span
+            >
+            não ordenados<span class="footnote"
+              >(Veremos mais adiante os conjuntos ordenados(Sequências))</span
+            >. Abaixo está alguns exemplos de conjuntos:
+          </p>
+          <ul>
+            <li>
+              <strong>Conjunto das vogais da língua portuguesa:</strong>
+              \[\{a, e, i, o, u\}\]
+            </li>
+            <li><strong>Conjunto da capital de Pernambuco:</strong> \[\{\text{Recife}\}\]</li>
+            <li>
+              <strong>Conjunto de algumas figuras geométricas:</strong> \[ \{\triangle,
+              \blacktriangle, \square, \blacksquare, \circ, \bullet\}\]
+            </li>
+            <li>
+              <strong>Conjunto com alguns conjuntos como Objetos:</strong> \[\big\{
+              \{\blacktriangle, \circ\}, \{\triangle, \square, \circ\}, \{\blacktriangle,
+              \blacksquare, \bullet\} \big\} \]
+            </li>
+          </ul>
+          <p>
+            Uma boa maneira de pensar em conjuntos é imaginar um saco com ítens dentro dele \( {
+            Itens}\). Alguns desses itens podem ser até outros sacos menores ou sacos vazios \( {{
+            },{{ },{ Itens} } }\). O próprio saco principal pode ser vazio \( { }\)(Não conter
+            nenhum ítem).
+          </p>
+          <p>
+            Os conjuntos são representados por letras maiúsculas, como o exemplo de A, B, C, ... ,
+            Y, Z, enquanto os objetos dos conjunto são indicados por letras minúsculas, como o
+            exemplo de a, b, c, ... , y, z. Esses <strong>Objetos</strong> são chamados de
+            <strong>Elementos</strong>. Para a comunicação ficar mais didática, não os chamarei de
+            Objetos, até pelo hábito do ensino médio. Os elementos de um conjunto dizem-se que
+            <strong>pertencem</strong> a esse conjunto. Por exemplo, se temos um conjunto \( A = {1,
+            2, 3} \), podemos dizer que:
+          </p>
+          \[1 \in A, \quad 2 \in A, \quad 3 \in A.\]
+          <p>
+            Por outro lado, um elemento que não faz parte de um conjunto é dito que
+            <strong>não pertence</strong> a ele. Por exemplo, considerando o mesmo conjunto \( A =
+            {1, 2, 3} \), podemos afirmar que:
+          </p>
+          \[4 \notin A, \quad 5 \notin A.\]
+          <p>
+            Observe que até o momento usamos a notação de chaves para listar todos os elementos do
+            cojunto, mas eles podem ser representados de várias maneiras. A seguir, estão descritas
+            algumas das notações mais comuns:
+          </p>
+          <ul>
+            <li>
+              <strong>Notação por Extensão:</strong> Quando um conjunto é descrito listando
+              explicitamente seus elementos, é chamado de notação por extensão. Exemplo: \[A = \{ 1,
+              2, 3, 4 \}\]Isso significa que o conjunto \( A \) contém os elementos 1, 2, 3 e 4.
+            </li>
+            <li>
+              <strong>Notação por Compreensão:</strong> Quando um conjunto é descrito pela
+              propriedade que seus elementos devem satisfazer, usa-se a notação por compreensão.
+              Exemplo: \[B = \{ x \mid x \in \mathbb{N}, x \text{ é par} \}\]Isso significa que o
+              conjunto \( B \) é composto por todos os números naturais \( x \) que são pares.
+            </li>
+            <li>
+              <strong>Notação de Intervalo:</strong> Utilizada para representar conjuntos de números
+              reais dentro de um intervalo. Exemplo: \[C = [0, 1]\]Isso representa o conjunto de
+              todos os números reais \( x \) tais que \( 0 x 1 \).
+            </li>
+            <li>
+              <strong>Notação de Conjunto Vazio:</strong> O conjunto que não contém elementos é
+              chamado de conjunto vazio e é representado por: \[\emptyset \quad \text{ou} \quad \{
+              \}\]
+            </li>
+            <li>
+              <strong>Notação de Conjunto das Partes:</strong> O conjunto das partes de um conjunto
+              \( A \) é o conjunto de todos os subconjuntos de \( A \), incluindo o próprio conjunto
+              \( A \) e o conjunto vazio. Representa-se como: \[\mathcal{P}(A)\]
+            </li>
+            <li>
+              <strong>Notação de Conjunto Universo:</strong> O conjunto universo \( U \) é o
+              conjunto que contém todos os elementos sob consideração. Representa-se geralmente
+              como: \[U = \{ x \mid x \in S \}\]onde \( S \) é o conjunto de referência.
+            </li>
+          </ul>
+          <h2 id="relacoes-entre-conjuntos">Relações Entre Conjuntos</h2>
+          <p>
+            As relações entre conjuntos são expressas através de operações que combinam ou comparam
+            os elementos dos conjuntos. A seguir, estão listadas as principais relações entre
+            conjuntos:
+          </p>
+          <h3 id="uniao-de-conjuntos">União de Conjuntos</h3>
+          <p>
+            A união de dois conjuntos \( A \) e \( B \) é o conjunto que contém todos os elementos
+            que pertencem a \( A \), a \( B \), ou a ambos. Representa-se por:
+          </p>
+          <p>
+            \[A \cup B = \{\text{Elementos de A ou de B}\}\] <strong>Exemplo:</strong> Se \( A = {1,
+            2, 3} \) e \( B = {1, 3, 4, 5} \), então: \[A \cup B = \{1, 2, 3, 4, 5\}\]
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-002.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn representando a união dos conjuntos \( A \) e \( B \), onde todos os
+              elementos de \( A \), \( B \), e os comuns a ambos estão incluídos.
+            </figcaption>
+          </figure>
+          <h3 id="intersecao-de-conjuntos">Interseção de Conjuntos</h3>
+          <p>
+            A interseção de dois conjuntos \( A \) e \( B \) é o conjunto que contém apenas os
+            elementos que pertencem simultaneamente a \( A \) e \( B \). Representa-se por: \[A \cap
+            B = \{\text{Elementos comuns a A e B}\}\] <strong>Exemplo:</strong> Se \( A = {1, 2, 3}
+            \) e \( B = {3, 4, 5} \), então:
+          </p>
+          \[A \cap B = \{3\}\]
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-003.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn mostrando a interseção entre os conjuntos \( A \) e \( B \).
+            </figcaption>
+          </figure>
+          <h3 id="diferenca-de-conjuntos">Diferença de Conjuntos</h3>
+          <p>
+            A diferença entre dois conjuntos \( A \) e \( B \), denotada por \( A - B \), é o
+            conjunto que contém todos os elementos de \( A \) que não pertencem a \( B \).
+            Representa-se por: \[A - B = \{\text{Elementos que estão apenas em A}\}\]
+            <strong>Exemplo:</strong> Se \( A = {1, 2, 3} \) e \( B = {3, 4, 5} \), então:
+          </p>
+          \[A - B = \{1, 2\}\]
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-004.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn mostrando a diferença entre os conjuntos \( A \) e \( B \).
+            </figcaption>
+          </figure>
+          <h3 id="complemento-de-um-conjunto">Complemento de um Conjunto</h3>
+          <p>
+            O complemento de um conjunto \( A \), denotado por \( A^c \), é o conjunto de todos os
+            elementos que não pertencem a \( A \) em relação a um conjunto universo \( U \).
+            Representa-se por:
+          </p>
+          \[A^c = U - A\]
+          <p>
+            <strong>Exemplo:</strong> Se \( U = {1, 2, 3, 4, 5} \) e \( A = {1, 2, 3} \), então:
+          </p>
+          \[A^c = \{4, 5\}\]
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-005.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn ilustrando o complemento do conjunto \( A \) em relação ao universo
+              \( U \), com grade para referência.
+            </figcaption>
+          </figure>
+          <h3 id="diferenca-simetrica">Diferença Simétrica</h3>
+          <p>
+            A diferença simétrica entre dois conjuntos \( A \) e \( B \), denotada por \( A B \), é
+            o conjunto de todos os elementos que pertencem a \( A \) ou a \( B \), mas não a ambos.
+            Representa-se por:
+          </p>
+          \[ A \Delta B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B) \]
+          <p><strong>Exemplo:</strong> Se \( A = {1, 2, 3} \) e \( B = {3, 4, 5} \), então:</p>
+          \[A \Delta B = \{1, 2, 4, 5\}\]
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-006.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn representando a diferença simétrica entre os conjuntos \( A \) e \( B
+              \).
+            </figcaption>
+          </figure>
+          <h2 id="subconjuntos">Subconjuntos</h2>
+          <p>
+            Outro tópico muito importante é o de subconjuntos de um conjunto. Quando um conjunto \(
+            A \) é um subconjunto de outro conjunto \( B \), dizemos que \( A \) está contido em \(
+            B \) e é definido como:
+          </p>
+          \[A \subseteq B \iff \text{Para todo} \ x, x \in A \ \textbf{e} \ x \in B\]
+          <p>
+            Utilizamos a notação \( A B \) para representar subconjuntos. Alternativamente, podemos
+            dizer que \( B \) contém \( A \), representado por \( B A \). Um caso particular
+            importante é que sempre temos \( A A \) - tente explicar o porquê essa afirmação é
+            verdadeira. Dado dois conjuntos \( A \) e \( B \), é um axioma da teoria dos conjuntos
+            que apenas uma das duas possibilidades ocorre: \( B A \) ou \( B A \). Essas
+            possibilidades são mutuamente excludentes, ou seja, não podem ocorrer simultaneamente.
+            Isso ocorre porque, para que \( B A \), todo elemento de \( B \) também deve ser
+            elemento de \( A \). Por outro lado, para que \( B A \), deve existir pelo menos um
+            elemento \( x B \) tal que \( x A \). Se tal \( x \) existe, ele impede que \( B A \).
+          </p>
+          <p>
+            Um caso especialmente importante de inclusão é dado pela seguinte proposição: para todo
+            conjunto \( A \), temos \( A \). Vejamos: sabemos que ou \( A \) ou \( A \), e que tais
+            possibilidades são mutuamente excludentes. Assim, basta mostrar que não é possível que
+            \( A \). Para que \( A \) ocorra, deve existir um elemento \( x \) tal que \( x \) e \(
+            x A \). Porém, como \( \) não possui elementos, tal \( x \) não pode existir. Logo, \( A
+            \) não ocorre, restando somente a possibilidade \( A \), que é verdadeira.
+          </p>
+          <h3 id="conjunto-das-partes">Conjunto das Partes</h3>
+          <p>
+            Já sabemos que os elementos de um conjunto podem ser outros conjuntos. Por exemplo, dado
+            o conjunto \( A = {{1, 2}, {1, 3}, {2, 3}} \) temos um conjunto de conjuntos, onde cada
+            elemento é um conjunto.
+          </p>
+          <p>
+            Um caso importante ocorre quando consideramos todos os subconjuntos de um conjunto \( A
+            \). Esse conjunto é chamado de <strong>conjunto das partes de \( A \)</strong>, e é
+            denotado por \( {P}(A) \). Formalmente:
+          </p>
+          \[ \mathcal{P}(A) = \{B \mid B \subseteq A\}. \]
+          <p><strong>Exemplo.</strong></p>
+          <p>Se \( A = {1, 2, 3} \), então:</p>
+          \[ \mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1,
+          2, 3\}\}. \]
+          <p>
+            Para o conjunto vazio \( \), seu conjunto das partes é composto apenas por ele mesmo:
+          </p>
+          \[ \mathcal{P}(\emptyset) = \{\emptyset\}. \]
+          <h2 id="cardinalidade-de-um-conjunto">Cardinalidade de um Conjunto</h2>
+          <p>
+            A <strong>Cardinalidade</strong> de um conjunto é a quantidade de elementos que ele
+            possui. Em outras palavras, é o tamanho co conjunto. Representamos a cardinalidade de um
+            conjunto \( A \) por ou \( A \).
+          </p>
+          <p>
+            Um conjunto é chamado de <strong>finito</strong> quando possui um número limitado de
+            elementos. Nesse caso, podemos contar os elementos do conjunto para determinar sua
+            cardinalidade.
+          </p>
+          <p>Por exemplo:</p>
+          <ol>
+            <li>
+              Para o conjunto \( A = {1, 2, 3} \), temos: \[ |A| = 3, \] pois o conjunto contém três
+              elementos.
+            </li>
+            <li>O conjunto vazio \( \) não possui elementos, logo: \[ |\emptyset| = 0. \]</li>
+            <li>
+              Para o conjunto \( B = {x {N} x 5} \), os elementos são \( {1, 2, 3, 4, 5} \). Assim,
+              sua cardinalidade é: \[ |B| = 5. \]
+            </li>
+          </ol>
+          <h3 id="cardinalidade-do-conjunto-das-partes">Cardinalidade do Conjunto das Partes</h3>
+          <p>
+            Se você notou no exemplo anterior sobre conjunto das partes, a quantidade de
+            subconjuntos de um conjunto \( A \) é dada por:
+          </p>
+          \[ |\mathcal{P}(A)| = 2^{|A|}. \]
+          <p><strong>Exemplo:</strong></p>
+          <ol>
+            <li>
+              Para \( A = {1, 2} \), os subconjuntos de \( A \) são: \[ \mathcal{P}(A) =
+              \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}. \] A cardinalidade da família das partes é: \[
+              |\mathcal{P}(A)| = 2^{|A|} = 2^2 = 4. \]
+            </li>
+          </ol>
+          <h2 id="conjuntos-numericos">Conjuntos Numéricos</h2>
+          <p>
+            O estudo dos conjuntos numéricos emerge da noção de contagem, que é uma relação direta e
+            unívoca entre dois ou mais elementos, e da realização de operações entre os números do
+            conjunto. A partir dessa base, adentramos em um vasto mundo de números que compõem os
+            conjuntos numéricos, cada um com suas características distintas e propriedades únicas.
+          </p>
+          <h3 id="numeros-naturais">Números Naturais</h3>
+          <p>
+            Os <strong>Números Naturais</strong> (\({N}\)) apesar de serem tão famíliares por
+            diariamente fazermos operações e representações neles, não são trivialmente definidos.
+            Observe que defini-los como \({N} = {0, 1, 2, 3, 4, 5, }\) é algo que está correto mas,
+            é pouco preciso e pouco rigoroso matematicamente. Para resolver esse "problema" ,
+            <strong>Giuseppe Peano</strong
+            ><span class="footnote"
+              >(Giuseppe Peano, é um autor italiano, cujo nome é lembrado até hoje em conexão com os
+              axiomas por ele introduzidos, dos quais dependem tantas construções rigorosas da
+              álgebra e da análise. O que motivou seu trabalho foi o desejo de expressar toda a
+              matemática em termos de um cálculo lógico.)</span
+            >
+            postulou alguns
+            <strong
+              >Axiomas<span class="footnote"
+                >(<strong>Axiomas</strong> são verdades inquestionáveis universalmente válidas,
+                muitas vezes utilizadas como princípios na construção de uma teoria ou como base
+                para uma argumentação.)</span
+              >
+              de Peano</strong
+            >
+            que serviram de base para construir precisamente os Números Naturais, e são eles:
+          </p>
+          <ol>
+            <li>
+              <strong
+                >Existe um único número natural, chamado de \(1\), que não é sucessor de nenhum
+                outro número.</strong
+              ><br />
+              <em>Explicação:</em> O número \(1\) é especial porque nenhum número natural o
+              antecede. Ele é considerado o ponto de partida para a construção dos números naturais.
+            </li>
+            <li>
+              <strong>Todo número natural tem um único sucessor.</strong> <br />
+              <em>Explicação:</em> Para cada número natural, existe exatamente um número que vem
+              imediatamente depois dele, chamado de sucessor. Por exemplo, o sucessor de \(1\) é
+              \(2\), o de \(2\) é \(3\), e assim por diante.
+            </li>
+            <li>
+              <strong>Números naturais diferentes têm sucessores diferentes.</strong> <br />
+              <em>Explicação:</em> Este axioma garante que dois números naturais distintos não podem
+              ter o mesmo sucessor. Por exemplo, se \(a b\), então o sucessor de \(a\) não é igual
+              ao sucessor de \(b\).
+            </li>
+            <li>
+              <strong
+                >Seja \(X\) um conjunto de números naturais (\(X {N}\)). Se \(1 X\) e, além disso, o
+                sucessor de todo elemento de \(X\) ainda pertence a \(X\), então \(X =
+                {N}\).</strong
+              >
+              <br />
+              <em>Explicação:</em> Este axioma é conhecido como o princípio da indução. Ele afirma
+              que, se começarmos com \(1\) em um conjunto \(X\) e sempre incluirmos os sucessores de
+              seus elementos, eventualmente \(X\) conterá todos os números naturais.
+            </li>
+          </ol>
+          <p>
+            Com esses axiomas é possível representar os números naturais bem ordenados dispostos em
+            uma reta numérica, onde cada número está igualmente espaçado em relação ao seu sucessor.
+            Denotando a distância entre dois números consecutivos como \(1\), obtemos a forma
+            clássica dessa representação. O ponto inicial é o número \(0\), e os números
+            subsequentes são posicionados à direita, seguindo a ordem crescente.
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-007.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            <span class="caption"
+              >Representação dos números naturais de 0 a 9 em uma reta numérica.</span
+            >
+          </p>
+          <p>
+            Alguns subconjuntos dos Naturais que frequentemente são usados estão listados abaixo:
+          </p>
+          <ul>
+            <li>
+              <strong>Conjunto dos Números Naturais Não Nulos (\( {N}^* \))</strong>: O conjunto \(
+              {N}^* \) contém todos os números naturais exceto o zero. \[\mathbb{N}^* = \{1, 2, 3,
+              4, 5, \dots\}\]
+            </li>
+            <li>
+              <strong>Conjunto dos Números Primos (\( {P}_n \))</strong>: Números naturais maiores
+              que 1 que possuem apenas dois divisores: 1 e ele mesmo. \[\mathbb{P}_n = \{2, 3, 5, 7,
+              11, 13, \dots\}\]
+            </li>
+            <li>
+              <strong>Conjunto dos Números Compostos (\( {C} \))</strong>: Números naturais maiores
+              que 1 que não são primos, ou seja, possuem mais de dois divisores. \[\mathbb{C} = \{4,
+              6, 8, 9, 10, 12, \dots\}\]
+            </li>
+            <li>
+              <strong>Conjunto dos Quadrados Perfeitos (\( {Q} \))</strong>: Números naturais que
+              podem ser expressos como o quadrado de outro número natural. \[\mathbb{Q} = \{0, 1, 4,
+              9, 16, 25, \dots\}\]
+            </li>
+            <li>
+              <strong>Conjunto dos Números Pares (\( {P} \))</strong>: Números naturais divisíveis
+              por 2. \[\mathbb{P} = \{0, 2, 4, 6, 8, 10, \dots\}\]
+            </li>
+            <li>
+              <strong>Conjunto dos Números Ímpares (\( {I} \))</strong>: Números naturais que não
+              são divisíveis por 2. \[\mathbb{I} = \{1, 3, 5, 7, 9, 11, \dots\}\]
+            </li>
+          </ul>
+          <p>Abaixo está o diagrama de Venn para o conjunto dos Números Naturais:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-008.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn representando o conjunto dos Números Naturais: \({N}\).
+            </figcaption>
+          </figure>
+          <h4 id="propriedades-dos-numeros-naturais">Propriedades dos Números Naturais</h4>
+          <ul>
+            <li>
+              <strong>Infinitude:</strong> O conjunto dos números naturais é infinito, ou seja, não
+              há um maior elemento. Para qualquer \(n {N}\), existe \(n + 1 {N}\), que é maior que
+              \(n\).
+            </li>
+            <li>
+              <strong>Ordenação:</strong> Os números naturais possuem uma relação de ordem total
+              (Tricotomia). Para quaisquer \(a, b {N}\), vale uma, e apenas uma, das relações \(a <
+              b\), \(a = b\), ou \(a > b\).
+            </li>
+            <li>
+              <strong>Fechamento:</strong> O conjunto \({N}\) é fechado sob as operações de adição
+              (\(+\)) e multiplicação (\(\)). Isto é, para quaisquer \(a, b {N}\), \(a + b {N}\) e
+              \(a b {N}\). Veremos mais adiante como essa propriedade funciona e porquê os Naturais
+              não são fechados na subtração.
+            </li>
+            <li>
+              <strong>Propriedades Adicionais:</strong>
+              <ul>
+                <li>
+                  <strong>Ausência de inversos aditivos:</strong> Não existe \(x {N}\) tal que \(n +
+                  x = 0\) para \(n 0\). Por exemplo, a operação \(2 - 3\) não está definida em
+                  \({N}\).
+                </li>
+                <li>
+                  <strong>Ausência de inversos multiplicativos:</strong> Exceto para o número \(1\),
+                  não existe \(x {N}\) tal que \(n x = 1\). Assim, a operação de divisão exata nem
+                  sempre é possível dentro de \({N}\).
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p>
+            Outra representação dos Números Pares e Números Ímpares são, respectivamente, \( 2k\) e
+            \(2k-1\). Ou seja, para cada número \(k\) que seja escolhido, um número par e um número
+            ímpar estará associado a ele, ao exemplo de:
+          </p>
+          <p>
+            Para \(k = 3\), \( 2.3 = 6\) será o número par e \(2.3-1 = 5\) será o número ímpar; para
+            \(k = 2\), \( 2.2 = 4\) será o número par e \(2.2-1 = 3\) será o número ímpar; para \(k
+            = 1\), \( 2.1 = 2\) será o número par e \(2.1-1 = 1\) será o número ímpar; para \(k =
+            0\), \( 2.0 = 0\) será o número par e \(2.0-1 = -1\) será o número ímpar. Mas observe
+            que até o momento os números negativos (ao exemplo de \(-1\)) não pertencem aos números
+            naturais, uma clara limitação desse conjunto.
+          </p>
+          <h3 id="numeros-inteiros">Números Inteiros</h3>
+          <p>
+            Embora os números naturais sejam suficientes para contagem, operações de soma e
+            multiplicação, eles apresentam limitações quando se trata de subtração. Por exemplo, ao
+            subtrair 3 de 2, obtemos o número -1, que não é um número natural. Esse resultado não é
+            suportado pelos números naturais, pois existe uma condição: para realizar a operação de
+            subtração entre dois números naturais \(a\) e \(b\), é necessário que \(a b\).
+          </p>
+          <p>
+            Para resolver essa limitação, é necessário ampliar o conjunto dos números naturais.
+            Assim, introduzimos os <strong>Números Inteiros</strong> (\({Z}\)), que incluem não
+            apenas os números naturais, mas também seus opostos aditivos (números negativos) e o
+            zero. Com os números inteiros, operações como \(a - b\), onde \(a < b\), tornam-se
+            possíveis, pois o conjunto agora abrange resultados negativos.
+          </p>
+          <p>
+            Assim, definimos o conjunto \( {Z} = { -{N}^* {0} {N}^* } \), onde \( -{N}^* = {-n n
+            {N}^*} \) é um novo conjunto, denominado conjunto dos números negativos . Em outras
+            palavras, os <strong>Números Inteiros</strong> (\({Z}\)) consistem nos números naturais
+            não nulos, seus opostos (negativos) e o zero.
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-009.svg" alt="Ilustração matemática" loading="lazy" />
+          </figure>
+          <p>
+            <span class="caption">Representação dos números inteiros em uma reta numérica.</span>
+          </p>
+          <p>Abaixo está o diagrama de Venn com a adição do conjunto dos Números Inteiros:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-010.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn representando os conjuntos numéricos: \({N} {Z}\).
+            </figcaption>
+          </figure>
+          <h4 id="propriedades-dos-numeros-inteiros">Propriedades dos Números Inteiros</h4>
+          <ul>
+            <li>
+              <strong>Infinitude:</strong> O conjunto dos números inteiros \({Z}\) é infinito,
+              estendendo-se em ambas as direções. Para qualquer \(a {Z}\), sempre existem \(a - 1
+              {Z}\) e \(a + 1 {Z}\), garantindo que não há maior nem menor elemento.
+            </li>
+            <li>
+              <strong>Ordenação:</strong> Os números inteiros possuem uma relação de ordem total.
+              Para quaisquer \(a, b {Z}\), vale uma, e apenas uma, das relações \(a < b\), \(a =
+              b\), ou \(a > b\). Além disso, os números inteiros formam uma sequência infinita
+              ordenada, que se estende tanto no sentido crescente (\(0, 1, 2, \)) quanto no
+              decrescente (\(, -2, -1, 0\)).
+            </li>
+            <li>
+              <strong>Fechamento:</strong> O conjunto \({Z}\) é fechado sob as operações de adição
+              (\(+\)), subtração (\(-\)), e multiplicação (\(\)). Isto é, para quaisquer \(a, b
+              {Z}\), temos \(a + b {Z}\), \(a - b {Z}\), e \(a b {Z}\). No entanto, os inteiros não
+              são fechados para a divisão, pois, por exemplo, \(-3 2 {Z}\).
+            </li>
+            <li>
+              <strong>Existência de opostos aditivos:</strong> Para cada \(a {Z}\), existe um único
+              oposto aditivo \(-a {Z}\) tal que \(a + (-a) = 0\). Essa propriedade é o que distingue
+              os inteiros dos números naturais, nos quais não há opostos aditivos.
+            </li>
+            <li>
+              <strong>Ausência de inversos multiplicativos:</strong> Exceto para \(1\) e \(-1\), não
+              existe \(b {Z}\) tal que \(a b = 1\) para \(a 1\). Assim, a operação de divisão exata
+              nem sempre é possível dentro de \({Z}\).
+            </li>
+          </ul>
+          <p>
+            Como foi visto acima, o conjunto dos inteiros não é fechado para todos os casos da
+            operação de divisão. Para resolver esse problema, cria-se outro conjunto, para incluir
+            todas as operações de divisão (não inclui divisão por 0, visto que é uma indeterminação
+            matemática), o conjunto dos <strong>Números Racionais</strong> (\({Q}\)).
+          </p>
+          <h3 id="numeros-racionais">Números Racionais</h3>
+          <p>
+            Números naturais cumprem muito bem o papel de contar objetos e grandezas. No entanto, há
+            situações que exigem representações mais sofisticadas, como frações ou razões, que os
+            números naturais e inteiros não conseguem expressar adequadamente. Por exemplo, ao
+            dividir um bolo em três partes iguais, cada parte equivale a \({1}{3}\), um número que
+            não pertence nem ao conjunto dos números naturais (\({N}\)) nem ao conjunto dos números
+            inteiros (\({Z}\)).
+          </p>
+          <p>
+            Os números racionais, denotados por \({Q}\), são definidos como todos os números que
+            podem ser expressos na forma de uma razão entre dois inteiros \(a\) e \(b\), onde \(b
+            0\). Formalmente:
+          </p>
+          \[\mathbb{Q} = \left\{ \frac{a}{b} \mid a, b \in \mathbb{Z}, b \neq 0 \right\}.\]
+          <p>Os números racionais podem ser definidos a partir de duas perspectivas principais:</p>
+          <ul>
+            <li>
+              <strong>Aritmética:</strong> Surge do fechamento da operação de divisão dentro dos
+              números inteiros. Enquanto \({Z}\) é fechado para adição, subtração e multiplicação,
+              não o é para a divisão, pois, por exemplo, \(2 3 = {2}{3} {Z}\). Assim, os racionais
+              expandem \({Z}\) para incluir resultados dessa operação.
+            </li>
+            <li>
+              <strong>Geométrica:</strong> Deriva da necessidade de representar medidas de
+              segmentos, como partes de uma unidade. Por exemplo, ao medir \({1}{4}\) de uma régua,
+              estamos lidando com números racionais.
+            </li>
+          </ul>
+          <p>Abaixo está o diagrama de Venn com o incremento do conjunto dos Números Racionais:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-011.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn com círculos representando os conjuntos numéricos: \({N} {Z} {Q}\).
+            </figcaption>
+          </figure>
+          <h4 id="propriedades-dos-numeros-racionais">Propriedades dos Números Racionais</h4>
+          <ul>
+            <li>
+              <strong>Densidade:</strong> O conjunto dos números racionais (\({Q}\)) é denso na reta
+              numérica. Isto significa que, para quaisquer dois números racionais distintos \(a, b
+              {Q}\) com \(a < b\), existe pelo menos um número racional \(c {Q}\) tal que \(a < c <
+              b\).
+            </li>
+            <li>
+              <strong>Identidade Aditiva e Multiplicativa:</strong> O elemento identidade para a
+              adição é \(0\), isto é, \(a + 0 = a\) para todo \(a {Q}\). Para a multiplicação, o
+              elemento identidade é \(1\), ou seja, \(a 1 = a\) para todo \(a {Q}\).
+            </li>
+            <li>
+              <strong>Inversos:</strong> Para cada número racional \(a {Q}\), existe um oposto
+              aditivo \(-a\) tal que \(a + (-a) = 0\). Além disso, para cada \(a {Q}\) com \(a 0\),
+              existe um inverso multiplicativo \({1}{a}\) tal que \(a {1}{a} = 1\).
+            </li>
+            <li>
+              <strong>Fechamento:</strong> O conjunto \({Q}\) é fechado sob as operações de adição,
+              subtração, multiplicação e divisão (exceto pela divisão por zero). Ou seja, para
+              quaisquer \(a, b {Q}\) com \(b 0\), temos que: \[ a + b \in \mathbb{Q}, \quad a - b
+              \in \mathbb{Q}, \quad a \cdot b \in \mathbb{Q}, \quad \text{e} \quad a \div b \in
+              \mathbb{Q}. \]
+            </li>
+            <li>
+              <strong>Representação Decimal:</strong> Todo número racional pode ser representado
+              como uma expansão decimal finita ou periódica. Por exemplo, \({1}{4} = 0,25\) (finito)
+              e \({1}{3} = 0,{3}\) (periódico).
+            </li>
+          </ul>
+          <p>
+            Sabendo disso, podemos resolver as quatro operações e algumas equações sem nos preocupar
+            em formar novos conjuntos para atender à necessidade de comportar o resultado obtido.
+            Por exemplo, ao resolver uma equação de primeiro grau como \(2x + 5 = 14\), podemos
+            aplicar operações simples de álgebra para encontrar a resolução. Observe a resolução
+            abaixo:
+          </p>
+          \[2x + 5 = 14\]
+          <ol>
+            <li>
+              <strong>Subtrair 5 de ambos os lados:</strong> \[ 2x = 14 - 5 \quad \Rightarrow \quad
+              2x = 9 \]
+            </li>
+            <li><strong>Dividir ambos os lados por 2:</strong> \[ x = \frac{9}{2} \]</li>
+            <li><strong>Solução:</strong> \[ x = \frac{9}{2} \]</li>
+          </ol>
+          <p>
+            Note que o resultado obtido, \(x = {9}{2}\), é um número racional. Esse exemplo mostra
+            como as operações com números racionais podem ser realizadas dentro do conjunto dos
+            números racionais. Mas observe um problema clássico: Admitindo a existência de um
+            triângulo retângulo com catetos \(a = 1\) e \(b = 1\), queremos encontrar o valor da sua
+            hipotenusa \(c\). Pelo Teorema de Pitágoras, temos a seguinte equação:
+          </p>
+          \[a^2 + b^2 = c^2\]
+          <p>Substituindo os valores dos catetos:</p>
+          <p>\[1^2 + 1^2 = c^2\] \[1 + 1 = c^2\] \[2 = c^2\]</p>
+          <p>Agora, vamos obter a raiz quadrada de ambos os lados:</p>
+          \[c = \sqrt{2}\]
+          <p>
+            Portanto, a hipotenusa \(c\) é igual a \({2}\). Até aqui, o máximo de generalização é o
+            conjunto dos racionais por comportar todas as frações. Observe que \({2}\) é um número
+            que não pode ser escrito em forma de fração. Ou seja, temos um "problema": Criar um novo
+            conjunto onde seja permitido números que não podem ser escritos como frações.
+          </p>
+          <h3 id="numeros-irracionais">Números Irracionais</h3>
+          <p>
+            Denominamos conjunto dos números irracionais, e o denotamos por \({I}\), o conjunto dos
+            números cujas representações decimais são infinitas e não periódicas. Formalmente,
+            temos:
+          </p>
+          \[ \mathbb{I} = \mathbb{R} \setminus \mathbb{Q}\]
+          <p>Outra definição correta é mostrada abaixo:</p>
+          \[ \mathbb{I} = \{ x \mid x \neq \frac{a}{b}, \text{ para todo } a, b \in \mathbb{Z}, b
+          \neq 0 \}\]
+          <p>
+            Isso significa que os números irracionais são exatamente aqueles que não podem ser
+            escritos como a razão de dois inteiros, ou seja, \(x {I} x {Q}\). Com base nisso,
+            podemos concluir também que nem todas as raízes quadradas de números naturais resultam
+            em números racionais. Quando o número não é um quadrado perfeito {1, 4, 9, 16, 25, ...},
+            sua raiz quadrada é irracional.
+          </p>
+          <p>
+            Por exemplo: \[ \sqrt{4} = 2 \quad \text{(quadrado perfeito)}, \quad \text{mas} \quad
+            \sqrt{2}, \sqrt{3}, \sqrt{5}, \sqrt{6}, \sqrt{7}, \sqrt{8}, \sqrt{10}, \ldots \quad
+            \text{são irracionais.}\]
+          </p>
+          <p>Abaixo está o diagrama de Venn incluindo o conjunto dos Números Irracionais:</p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-012.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn com círculos representando os conjuntos numéricos: \({N} {Z} {Q}
+              {R}\) e os números irracionais \({I}\).
+            </figcaption>
+          </figure>
+          <p>
+            Além disso, operações envolvendo números racionais e irracionais também podem produzir
+            números irracionais. Em particular:
+          </p>
+          <ul>
+            <li>
+              <strong>Somas e Diferenças:</strong> A soma ou diferença de um número racional com um
+              número irracional é sempre irracional. Exemplos: \[2 + \sqrt{5}, \quad 7 - \sqrt{3}.\]
+            </li>
+            <li>
+              <strong>Produto:</strong> O produto de um número racional não nulo por um número
+              irracional é irracional. Exemplos: \[4 \times \sqrt{7}, \quad 8 \times \sqrt{11}.\]
+            </li>
+            <li>
+              <strong>Quociente:</strong> O quociente entre um número irracional e um número
+              racional não nulo também é irracional. Exemplos: \[\frac{\sqrt{13}}{6}, \quad
+              \frac{\sqrt{10}}{3}.\]
+            </li>
+          </ul>
+          <h4 id="propriedades">Propriedades</h4>
+          <ul>
+            <li>
+              <strong>Representação Decimal:</strong> Os números irracionais possuem representações
+              decimais infinitas e não periódicas. Exemplos incluem \({2} = 1.414213...\), \( =
+              3.141592...\), e \(e = 2.718281...\).
+            </li>
+            <li>
+              <strong>Densidade:</strong> O conjunto dos números irracionais é denso na reta real,
+              ou seja, entre quaisquer dois números racionais distintos \(a, b {Q}\), existe pelo
+              menos um número irracional \( x {I} a < x < b\).
+            </li>
+            <li>
+              <strong>Complementaridade em \({R}\):</strong> Juntamente com os racionais, os
+              irracionais formam o conjunto dos números reais, ou seja, \({R} = {Q} {I}\), e a
+              interseção entre esses conjuntos é vazia (\({Q} {I} = \)).
+            </li>
+          </ul>
+          <h3 id="numeros-reais">Números Reais</h3>
+          <p>
+            Os números reais compreendem todos os números que podem ser representados em uma reta
+            numérica, incluindo números racionais e irracionais. Em outras palavras, os números
+            reais abrangem todos os números, desde números naturais até números irracionais.
+          </p>
+          <p>
+            Formalmente, o conjunto dos números reais é denotado por: \[\mathbb{R} = \{ x \in
+            \mathbb{R} \mid x \in \mathbb{N} \cup \mathbb{Z} \cup \mathbb{Q} \cup \mathbb{I} \}.\]
+          </p>
+          <p>
+            Abaixo está o diagrama de Venn completo representando os conjuntos numéricos com o
+            incremento dos Números Reais:
+          </p>
+          <figure class="vector-illustration">
+            <img src="../illustrations/figure-013.svg" alt="Ilustração matemática" loading="lazy" />
+            <figcaption class="caption">
+              Diagrama de Venn com círculos representando os conjuntos numéricos: \({N} {Z} {Q}
+              {R}\) e os números irracionais \({I}\).
+            </figcaption>
+          </figure>
+          <h4 id="propriedades-dos-numeros-reais">Propriedades dos Números Reais</h4>
+          <ul>
+            <li>
+              <strong>Completude:</strong> O conjunto dos números reais \({R}\) é completo no
+              sentido da axiomática de Dedekind, ou seja, todo subconjunto não vazio de \({R}\) que
+              é limitado superiormente possui um supremo em \({R}\). Isso implica que a reta real
+              não apresenta "lacunas" e é contínua.
+            </li>
+            <li>
+              <strong>Ordenação:</strong> O conjunto \({R}\) é um corpo ordenado. Existe uma relação
+              de ordem total \((<)\) em \({R}\), tal que para quaisquer \(a, b {R}\), uma, e apenas
+              uma, das relações \(a < b\), \(a = b\), ou \(a > b\) é verdadeira. Essa ordenação é
+              compatível com as operações de soma e multiplicação.
+            </li>
+            <li>
+              <strong>Operações Aritméticas:</strong> O conjunto \({R}\) é fechado sob as operações
+              de adição, subtração, multiplicação e divisão (exceto divisão por zero). Essas
+              operações satisfazem as propriedades de associatividade, comutatividade e
+              distributividade: \[(a + b) + c = a + (b + c), \quad a + b = b + a, \quad a(b + c) =
+              ab + ac, \quad \forall a, b, c \in \mathbb{R}.\]
+            </li>
+            <li>
+              <strong>Fechamento:</strong> Para quaisquer \(a, b {R}\): \[a + b \in \mathbb{R},
+              \quad a - b \in \mathbb{R}, \quad ab \in \mathbb{R}, \quad \text{e, se } b \neq 0,
+              \quad \frac{a}{b} \in \mathbb{R}.\]
+            </li>
+            <li>
+              <strong>Densidade:</strong> O conjunto \({R}\) é denso, ou seja, entre quaisquer dois
+              números reais distintos \(a, b {R}\), existe pelo menos um número real \(c {R}\) tal
+              que \(a < c < b\). Além disso, tanto os números racionais quanto os irracionais são
+              densos em \({R}\).
+            </li>
+            <li>
+              <strong>Existência de raízes:</strong> Para todo número real \(a 0\) e todo número
+              natural \(n 2\), existe um único número real \(x 0\) tal que \(x^n = a\). Isso garante
+              que operações como a extração de raízes quadradas, cúbicas ou \(n\)-ésimas estejam bem
+              definidas em \({R}\).
+            </li>
+          </ul>
+          <ol class="references">
+            <li>
+              LIMA, E. et al. <em>A Matemática Do Ensino Médio</em>. 8. ed. [s.l: s.n.]. v. 1p. 10
+            </li>
+            <li>
+              ROSEN, Kenneth H. <em>Discrete Mathematics and Its Applications</em>. 6. ed. New York:
+              McGraw-Hill Education, 2009.
+            </li>
+            <li>
+              MASSAGO, Sadao. <em>Axiomas dos Inteiros</em>. Disponível em:
+              <a href="https://www.dm.ufscar.br/~sadao/download/?file=student/numeros-inteiros.pdf"
+                >https://www.dm.ufscar.br/~sadao/download/?file=student/numeros-inteiros.pdf</a
+              >. Acesso em: 6 jan. 2025.
+            </li>
+          </ol>
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <a class="previous" href="../chapters/01-sistemas-numericos.html"
+              >← Sistemas Numéricos</a
+            ><a class="next" href="../chapters/03-as-quatro-operacoes.html"
+              >As quatro operações →</a
+            >
+          </nav>
+        </article>
+      </main>
+      <aside class="section-sidebar">
+        <p>NESTE CAPÍTULO</p>
+        <nav aria-label="Seções">
+          <a href="#introducao-aos-conjuntos">Introdução aos Conjuntos</a
+          ><a href="#relacoes-entre-conjuntos">Relações Entre Conjuntos</a
+          ><a href="#uniao-de-conjuntos">União de Conjuntos</a
+          ><a href="#intersecao-de-conjuntos">Interseção de Conjuntos</a
+          ><a href="#diferenca-de-conjuntos">Diferença de Conjuntos</a
+          ><a href="#complemento-de-um-conjunto">Complemento de um Conjunto</a
+          ><a href="#diferenca-simetrica">Diferença Simétrica</a
+          ><a href="#subconjuntos">Subconjuntos</a
+          ><a href="#conjunto-das-partes">Conjunto das Partes</a
+          ><a href="#cardinalidade-de-um-conjunto">Cardinalidade de um Conjunto</a
+          ><a href="#cardinalidade-do-conjunto-das-partes">Cardinalidade do Conjunto das Partes</a
+          ><a href="#conjuntos-numericos">Conjuntos Numéricos</a
+          ><a href="#numeros-naturais">Números Naturais</a
+          ><a href="#propriedades-dos-numeros-naturais">Propriedades dos Números Naturais</a
+          ><a href="#numeros-inteiros">Números Inteiros</a
+          ><a href="#propriedades-dos-numeros-inteiros">Propriedades dos Números Inteiros</a
+          ><a href="#numeros-racionais">Números Racionais</a
+          ><a href="#propriedades-dos-numeros-racionais">Propriedades dos Números Racionais</a
+          ><a href="#numeros-irracionais">Números Irracionais</a
+          ><a href="#propriedades">Propriedades</a><a href="#numeros-reais">Números Reais</a
+          ><a href="#propriedades-dos-numeros-reais">Propriedades dos Números Reais</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

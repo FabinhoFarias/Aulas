@@ -1,0 +1,461 @@
+\chapter{MMC e MDC}
+
+O Mínimo Múltiplo Comum (MMC) e o Máximo Divisor Comum (MDC) são conceitos fundamentais da matemática que têm aplicações em diversas áreas, como álgebra, aritmética e teoria dos números. Mas antes, uma ferramenta muito importante para encontrar o MMC e o MDC de forma manual em problemas é a \textbf{fatoração}.
+
+\section{Fatoração}
+
+Fatoração é o processo de escrever um número ou uma expressão como um produto de fatores menores. Para esse capítulo, iremos tratar apenas da fatoração numérica. Dada a definição de \textbf{número composto}\footnote{É qualquer número que pode ser escrito como resultado da multiplicação entre números primos.}, iremos partir do princípio que todo número composto pode ser fatorado em fatores primos, ou seja, ele pode ser reescrito como uma multiplicação de números primos. Em termos simples, é como "quebrar" um número em partes que, multiplicadas entre si, resultam no número original. Iremos utilizar ela como ferramenta para encontrar fatorações de números em problemas como radiciações, MMC, MDC e vários outros. 
+
+\subsection{Algorítmo de Fatoração de Inteiros}
+
+Antes de introduzir o algoritmo, é interessante apresentar o que é uma \textbf{recursão}: conceito importante em matemática e programação que \textbf{envolve a definição de algo em termos de si mesmo}. Em outras palavras, uma função recursiva ou algoritmo recursivo se chama repetidamente até atingir uma condição de parada. Para entender recursão, basta lembrar que ela é composta por duas partes principais:
+
+\begin{enumerate}
+    \item \textbf{Caso Base:}  
+    Este é o ponto em que o processo termina. Sem um caso base, a recursão continuaria indefinidamente.
+
+    \item \textbf{Caso Recursivo:}  
+    Este é o ponto em que a função se chama novamente, reduzindo o problema original em direção ao caso base.
+\end{enumerate}
+
+Definida a recursão, o algorítmo para fatoração é bem simples: sempre procure o menor primo que divide o número. Após a primeira divisão, se o resultado for diferente de \(1\), procura-se o menor primo que divide o quociente da primeira divisão pelo número primo escolhido. Caso seja diferente de um, divide-se novamente o quociente da segunda divisão pelo menor primo possível até que o quociente dessas sucessivas divisões seja igual a \(1\), então o algoritmo para. Observe que o algoritmo se divide em duas partes: o número a ser fatorado é ou não maior do que \(1\). Observe que ele está sendo definido em termos dele mesmo.
+
+De maneira mais precisa, o algoritmo de fatoração baseia-se em encontrar recurssivamente o menor número primo que divide o número dado, até que o quociente resultante seja \(1\). Esse processo pode ser descrito de maneira recursiva, com um caso base e um caso recursivo:
+
+\begin{enumerate}
+    \item \textbf{Caso Base:}  
+    Quando o número a ser fatorado for \(1\), o processo termina, pois todos os fatores primos já foram identificados.
+
+    \item \textbf{Caso Recursivo:}  
+    Caso o número seja maior que \(1\), encontre o menor primo que o divide. Divida o número por esse primo e aplique o algoritmo ao quociente resultante.
+\end{enumerate}
+
+Primeiro deve-se identificar se o caso base é verdadeiro, então o algoritmo para. Caso contrário deve-se fazer o passo a passo do caso recurssivo. 
+
+Vamos demonstrar o algoritmo para o número \(60\):
+
+\begin{enumerate}
+    \item \textbf{Entrada inicial:} \(60\).
+    Caso base: \(60\) é diferente de \(1\), então aplica-se o caso recursivo.
+    
+    Caso Recursivo: O menor primo que divide \(60\) é \(2\). Realize a divisão:  
+
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+            % Draw grid
+            % \draw[very thin, gray] (-3,-3) grid (3,3);
+            % Números a direita da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\Huge \textcolor{blue}{2}};
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{black}{2}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\Huge \textcolor{black}{3}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\Huge \textcolor{black}{5}}; 
+            % Linhas divisórias
+            \draw[thick] (0,  3) -- ( 0, 1);  % Linha vertical da divisória do mmc 
+            % \draw[thick] (0, -1) -- ( 2, -1);  % Linha horizontal no final do cálculo
+            % Números a esquerda da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 2.5) {\Huge \textcolor{black}{60}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 1.5) {\Huge \textcolor{red}{30}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 0.5) {\Huge \textcolor{black}{15}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-0.5) {\Huge \textcolor{black}{5}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-1.5) {\Huge \textcolor{red}  {1}}; 
+            % Resultado
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\Huge \textcolor{black}{3}}; 
+        \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Chamada recursiva com \(30\):}  
+    O menor primo que divide \(30\) é \(2\). Divida novamente:  
+
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+            % Draw grid
+            % \draw[very thin, gray] (-3,-3) grid (3,3);
+            % Números a direita da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\Huge \textcolor{black}{2}};
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{blue}{2}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\Huge \textcolor{black}{3}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\Huge \textcolor{black}{5}}; 
+            % Linhas divisórias
+            \draw[thick] (0,  3) -- ( 0, 0);  % Linha vertical da divisória do mmc 
+            % \draw[thick] (0, -1) -- ( 2, -1);  % Linha horizontal no final do cálculo
+            % Números a esquerda da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 2.5) {\Huge \textcolor{black}{60}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 1.5) {\Huge \textcolor{black}{30}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 0.5) {\Huge \textcolor{red}{15}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-0.5) {\Huge \textcolor{black}{5}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-1.5) {\Huge \textcolor{red}  {1}}; 
+            % Resultado
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\Huge \textcolor{black}{3}}; 
+        \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Chamada recursiva com \(15\):}  
+    O menor primo que divide \(15\) é \(3\). Realize a divisão:  
+    
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+            % Draw grid
+            % \draw[very thin, gray] (-3,-3) grid (3,3);
+            % Números a direita da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\Huge \textcolor{black}{2}};
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{black}{2}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\Huge \textcolor{blue}{3}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\Huge \textcolor{black}{5}}; 
+            % Linhas divisórias
+            \draw[thick] (0,  3) -- ( 0, -1);  % Linha vertical da divisória do mmc 
+            % \draw[thick] (0, -1) -- ( 2, -1);  % Linha horizontal no final do cálculo
+            % Números a esquerda da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 2.5) {\Huge \textcolor{black}{60}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 1.5) {\Huge \textcolor{black}{30}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 0.5) {\Huge \textcolor{black}{15}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-0.5) {\Huge \textcolor{red}{5}}; 
+            % \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-1.5) {\Huge \textcolor{red}  {1}}; 
+            % Resultado
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\Huge \textcolor{black}{3}}; 
+        \end{tikzpicture}
+    \end{center}
+    
+    \item \textbf{Chamada recursiva com \(5\):}  
+    Como \(5\) já é um número primo, ele é o último fator:  
+    
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+            % Draw grid
+            % \draw[very thin, gray] (-3,-3) grid (3,3);
+            % Números a direita da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\Huge \textcolor{black}{2}};
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\Huge \textcolor{black}{2}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\Huge \textcolor{black}{3}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\Huge \textcolor{blue}{5}}; 
+            % Linhas divisórias
+            \draw[thick] (0,  3) -- ( 0, -2);  % Linha vertical da divisória do mmc 
+            \draw[thick] (0, -1) -- ( 2, -1);  % Linha horizontal no final do cálculo
+            % Números a esquerda da barra
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 2.5) {\Huge \textcolor{black}{60}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 1.5) {\Huge \textcolor{black}{30}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 , 0.5) {\Huge \textcolor{black}{15}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-0.5) {\Huge \textcolor{black}{5}}; 
+            \node[font=\fontsize{18}{22}\selectfont] at ( -1 ,-1.5) {\Huge \textcolor{red}  {1}}; 
+            % Resultado
+            % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\Huge \textcolor{black}{3}}; 
+        \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Caso Base:}  
+    O quociente agora é \(1\). O algoritmo termina. Os fatores primos de \(60\) são todos os números que estão do lado direito da barra:  
+    \[
+    60 = 2^2 \cdot 3 \cdot 5.
+    \]
+\end{enumerate}
+
+\section{MMC - Mínimo Múltiplo Comum}
+
+O Mínimo Múltiplo Comum (MMC) de dois ou mais números inteiros é o menor número inteiro positivo que é múltiplo de todos eles. Para representar o MMC, usa-se a notação: 
+
+\[
+\text{MMC}(n_1, n_2, n_3 , ..., n_i) = x
+\]
+
+Onde \(x\) é o MMC entre \(n_1, n_2, n_3 , ..., n_i\). Para determinar o MMC, siga os passos abaixo:
+
+\begin{enumerate}
+    \item Fatore todos os números simultaneamente;
+    \item Identifique todos os fatores primos presentes na fatoração;
+    \item Multiplique esses fatores primos.
+\end{enumerate}
+
+Como exemplo, vamos calcular passo a passo o MMC entre \(60\), \(70\) e \(80\): Observe que o menor primo que divide os \(3\) números é o \(2\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{blue}{2}};
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, 1);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{red}{30, 35, 40}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+Sempre dê prioridade ao número primo que divide todos os números simultaneamente, isso será útil para o cálculo do MDC. Nesse sentido, o próximo número que divide os \(3\) números é o \(5\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{blue}{5}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, 0);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{red}{6, 7, 8}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+Observe que os \(3\) números são primos entre si, ou seja, não existe nenhum número que os divide, mas há uma dupla que não é, o \(6 \text{ e } 8\). A partir desse ponto, a fatoração segue em pares e o menor primo que divide um par de números é o \(2\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{blue}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, -1);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{red}{3, 7, 4}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+Observe que todos as duplas de números são primos entre si. A partir desse ponto fatora-se apenas um número. Observe que o menor primo que divide um número dos \(3\) restantes é \(2\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{blue}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, -2);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{red}{3, 7, 2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{red}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+Novamente divide-se o \(2\) por \(2\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{blue}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, -3);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{red}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+Divide-se o \(3\) por \(3\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{blue}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, -4);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{red}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+E por último divide-se o \(7\) por \(7\) e a fatoração chega ao fim
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{blue}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, -5);  % Linha vertical da divisória do mmc 
+        \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{green}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+O \(\text{MMC}(60, 70, 80) = 2.5.2.2.2.3.7 = 2^4.3.5.7 = 1680\)
+
+\section{MDC - Máximo Divisor Comum}
+
+O Máximo Divisor Comum (MDC) de dois ou mais números inteiros é o maior número que os divide exatamente, ou seja, sem deixar resto. Para representar o MDC, usa-se a notação: 
+
+\[
+\text{MDC}(n_1, n_2, n_3 , ..., n_i) = x
+\]
+
+Onde \(x\) é o MDC entre \(n_1, n_2, n_3 , ..., n_i\). Para determinar o MMC, siga os passos abaixo:
+
+\begin{enumerate}
+    \item Decomponha os números em fatores primos.
+    \item Identifique todos os fatores primos que dividem todos os números simultaneamente.
+    \item Multiplique esses fatores primos.
+\end{enumerate}
+
+Como exemplo, vamos calcular passo a passo o MDC dos mesmos números usados no exemplo do MMC, \(60\), \(70\) e \(80\): A diferença quanto ao MMC é que quando todos os números se tornarem primos entre si o algorítmo para. Observe que o menor primo que divide os \(3\) números é o \(2\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{blue}{2}};
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{black}{5}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, 1);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{red}{30, 35, 40}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{black}{6, 7, 8}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+O próximo número que divide os \(3\) números é o \(5\)
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        % Draw grid
+        % \draw[very thin, gray] (-5,-5) grid (5,5);
+        % Números a direita da barra
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 2.5) {\textcolor{black}{2}};
+        \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 1.5) {\textcolor{blue}{5}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 , 0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-0.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-1.5) {\textcolor{black}{2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-2.5) {\textcolor{black}{3}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at ( 1.0 ,-3.5) {\textcolor{black}{7}}; 
+        % Linhas divisórias
+        \draw[thick] (0,  3) -- ( 0, 0);  % Linha vertical da divisória do mmc 
+        % \draw[thick] (0, -4) -- ( 2, -4);  % Linha horizontal no final do cálculo
+        % Números a esquerda da barra
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 2.5) {\textcolor{black}{60, 70, 80}};
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 1.5) {\textcolor{black}{30, 35, 40}}; 
+        \node[font=\fontsize{18}{22}\selectfont] at (-2 , 0.5) {\textcolor{red}{6, 7, 8}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-0.5) {\textcolor{black}{3, 7, 4}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-1.5) {\textcolor{black}{3, 7, 2}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-2.5) {\textcolor{black}{3, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-3.5) {\textcolor{black}{1, 7, 1}}; 
+        % \node[font=\fontsize{18}{22}\selectfont] at (-2 ,-4.5) {\textcolor{black}{1, 1, 1}}; 
+        % Resultado
+    \end{tikzpicture}
+\end{center}
+
+Observe que os \(3\) números são primos entre si, ou seja, não existe nenhum número que os divide. A partir desse ponto, a fatoração para e o MDC será a multiplicação dos números a direita da barra
+
+Portanto, o MDC de \(60 \text{, } 70 \text{ e }80\) é:
+
+\[
+\text{MDC}(60, 70, 80) = 5.2 = 10
+\]
